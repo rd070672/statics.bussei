@@ -1,6 +1,6 @@
 const $=s=>document.querySelector(s)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const names={review:'Review',notes:'Notes',tools:'Tools',ai:'AI',portal:'Portal'}
+const names={review:'Review',notes:'Notes',tools:'Tools',ai:'Data & AI',portal:'Portal'}
 const tag=s=>'<span class="tag '+s+'">'+names[s]+'</span>'
 const link=p=>'<a href="https://'+p.site+'.bussei.jp'+esc(p.path)+'">'+esc(p.title)+'</a>'
 const local=location.hostname==='127.0.0.1'
@@ -31,6 +31,20 @@ function ranking(r){
     b.textContent=b.textContent.includes('＋')?(en?'Collapse −':'閉じる −'):more
   })
 }
+function inventory(data){
+  $('#period').hidden=true
+  $('#eyebrow').textContent=en?'Articles, tools and data':'記事・ツールの掲載状況'
+  const count=data.inventory.reduce((sum,p)=>sum+p.count,0)
+  $('#date').textContent=en?count+' pages across four sites':'4サイト 合計 '+count+' 件'
+  $('.local-nav a[href="#content"]').textContent=en?'By field':'分野別の掲載数'
+  $('#alert').textContent=en?'Popularity rankings are in preparation. Figures below are catalog counts.':'人気ランキングは集計準備中です。以下は公開目次に基づく掲載件数です。'
+  $('.source').innerHTML=(en?'Source · Bussei.jp catalogs':'出典　Bussei.jp 各サイトの目次')+'<span id="updated"></span>'
+  const units=en?['articles','articles','tools','pages']:['記事','記事','ツール','ページ']
+  $('#content').innerHTML='<div class="grid">'+data.inventory.map(({site,count,fields},i)=>
+    '<section><h2><a href="https://'+site+'.bussei.jp/'+(en?'en/':'')+'">'+names[site]+' ↗</a><small>'+count+' '+units[i]+'</small></h2>'+
+    fields.map(([label,n])=>'<div class="bar"><span>'+esc(label)+'</span><div><i style="width:'+100*n/count+'%"></i></div><b>'+n+'</b></div>').join('')+'</section>'
+  ).join('')+'</div>'
+}
 async function init(){
   if(admin){
     $('.bussei-language').hidden=true
@@ -44,6 +58,11 @@ async function init(){
   const res=await fetch(admin?'/admin/data.json':'/ranking.json')
   if(!res.ok)throw Error()
   const data=await res.json()
+  if(!admin && data.inventory){
+    inventory(data)
+    $('#updated').textContent=(en?'Updated　':'更新　')+new Date(data.updated).toLocaleString(en?'en-GB':'ja-JP')
+    return
+  }
   if(data.demo)$('#alert').innerHTML=en?'<b>Demo</b>　All counts and rankings are simulated.':'<b>デモ表示</b>　数値と順位は動作確認用の架空データです。'
   if(local)$('#alert').innerHTML+='<a href="'+(admin?'/':'/admin/')+'">'+(admin?'公開画面の確認':en?'Admin (JP)':'管理画面')+' →</a>'
   for(const warning of data.warnings||[])$('#alert').innerHTML+='<div>'+esc(warning)+'</div>'
