@@ -5,13 +5,25 @@ import { hosts } from './report.mjs'
 export function configured() {
   return Boolean(process.env.GA4_PROPERTY_ID && (process.env.GOOGLE_APPLICATION_CREDENTIALS || process.env.GOOGLE_SERVICE_ACCOUNT_JSON))
 }
+export function configuration(){
+  if(configured())return /^\d+$/.test(process.env.GA4_PROPERTY_ID)?'ready':'invalid'
+  return process.env.GA4_PROPERTY_ID||process.env.GOOGLE_APPLICATION_CREDENTIALS||process.env.GOOGLE_SERVICE_ACCOUNT_JSON?'invalid':'missing'
+}
 async function post(url,body,token) {
   const res=await fetch(url,{
     method:'POST',signal:AbortSignal.timeout(45000),
     headers:token?{Authorization:'Bearer '+token,'Content-Type':'application/json'}:{},
     body:token?JSON.stringify(body):body
   })
-  if(!res.ok) throw Error(new URL(url).hostname+' HTTP '+res.status)
+  if(!res.ok) {
+    const failure=Error(new URL(url).hostname+' HTTP '+res.status)
+    const detail=await res.json().catch(()=>null)
+    const error=detail?.error
+    if(error?.details?.some(d=>d.reason==='SERVICE_DISABLED'))failure.reason='api_disabled'
+    else if(/(?:insufficient|not have sufficient) permissions for this property/i.test(error?.message||''))failure.reason='property_access'
+    else if(error?.details?.some(d=>d.reason==='ACCESS_TOKEN_SCOPE_INSUFFICIENT'))failure.reason='scope'
+    throw failure
+  }
   return res.json()
 }
 async function authorize(search) {
@@ -52,7 +64,7 @@ export async function readReports(ranges,admin,send=post,token=null) {
         metrics.forEach((k,i)=>row[k]=Number(r.metricValues[i].value))
         rows.push(row)
       }
-      if(!res.rows?.length || rows.length>=res.rowCount) return rows
+      if(!res.rows?.length || res.rowCount==null || rows.length>=res.rowCount) return rows
     }
   }
   const out={}
@@ -74,7 +86,7 @@ export async function readReports(ranges,admin,send=post,token=null) {
     // Collapse referrers to site labels before returning any results to the browser.
     const moves=await q(['pageReferrer','hostName','eventName'],['eventCount'],
       {andGroup:{expressions:[
-        filter('eventName',['page_view',...Object.values(hosts).map(s=>'bs_to_'+s)]),
+        filter('eventName',['page_view',...[...Object.values(hosts),'llm','jobs','statics'].map(s=>'bs_to_'+s)]),
         {filter:{fieldName:'pageReferrer',stringFilter:{matchType:'PARTIAL_REGEXP',value:'^https?://((notes|review|tools|ai)\\.)?bussei\\.jp/'}}}
       ]}})
     r.arrivals=[]

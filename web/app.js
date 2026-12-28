@@ -23,7 +23,9 @@ function ranking(r){
   $('#content').innerHTML='<div class="grid">'+sections.map(([key,title,unit])=>
     '<section><h2>'+title+'<small>'+unit+'</small></h2><ol>'+
     (r[key].map((p,i)=>'<li '+(i>=5?'hidden':'')+'><strong>'+String(i+1).padStart(2,'0')+'</strong><div>'+
-    (p.title?link(p):esc(p.field))+'<div class="sub">'+tag(p.site)+(p.title?esc(p.field):'')+'</div></div></li>').join('')||'<p>'+(en?'No qualifying results.':'集計条件を満たす項目はありません。')+'</p>')+
+    (p.title?link(p):esc(p.field))+'<div class="sub">'+tag(p.site)+(p.title?esc(p.field):'')+'</div></div></li>').join('')||'<li>'+(key==='articles'?
+      (en?'No article reached 10 views in this period.':'この期間に10回以上閲覧された記事はまだありません。'):
+      (en?'No qualifying results.':'集計条件を満たす項目はありません。'))+'</li>')+
     '</ol>'+(r[key].length>5?'<button class="more">'+more+'</button>':'')+'</section>').join('')+'</div>'+
     (en?'<p>Up to 15 items with at least 10 views. Japanese and English views are combined. Titles and fields follow the Japanese catalog. Trending compares the previous period of equal length.</p>':'<p>期間中に10回以上閲覧された項目を最大15件掲載します。日本語版と英語版は合算し、記事は主分野で集計します。急上昇は直前の同じ日数と比較しています。</p>')
   document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{
@@ -56,7 +58,23 @@ async function init(){
     $('h1').textContent='アクセス解析'
   }
   const res=await fetch(admin?'/admin/data.json':'/ranking.json')
-  if(!res.ok)throw Error()
+  if(!res.ok){
+    const {reason}=await res.json().catch(()=>({}))
+    const help={
+      property_access:'Google 認証には成功しました。GA4 の対象プロパティでサービスアカウントの閲覧者権限を確認してください。',
+      api_disabled:'Google Cloud で Google Analytics Data API を有効にしてください。',
+      invalid:'プロパティ ID と認証情報の設定が不完全です。.env の設定後に再起動してください。',
+      missing:'GA4 未接続です。.env にプロパティ ID と認証情報の保存先を設定してください。',
+      scope:'Google のアクセス許可に Analytics の読み取り権限がありません。'
+    }
+    if(local && help[reason]){
+      $('#period').hidden=true
+      $('#content').innerHTML='<section><h2>GA4 の接続を確認してください</h2><p>'+help[reason]+'</p><button id="retry">再確認</button></section>'
+      $('#retry').onclick=()=>location.reload()
+      return
+    }
+    throw Error('Report unavailable')
+  }
   const data=await res.json()
   if(!admin && data.inventory){
     inventory(data)

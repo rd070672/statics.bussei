@@ -1,8 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
-import {windows,summarize,assemble} from './report.mjs'
-import {readReports} from './google.mjs'
+import {windows,summarize,assemble,calendar,snapshot,restoreSnapshot} from './report.mjs'
+import {readReports,configuration} from './google.mjs'
 import {example} from './demo.mjs'
 import {analyticsScript} from './instrument.mjs'
 const catalog=JSON.parse(readFileSync('private/catalog.json','utf8'))
@@ -14,6 +14,30 @@ const raw={pages:[row,{...row,pagePath:'/en'+p.path+'.html'},{...row,pagePath:'/
 test('Japan time and adjacent period boundaries',()=>{
   assert.deepEqual(ranges[7].current,{startDate:'2026-12-25',endDate:'2026-12-31'})
   assert.equal(ranges[7].previous.endDate,'2026-12-24')
+})
+test('Keep gaps and leap days in the daily time series',()=>{
+  const result=calendar([{date:'20240301',activeUsers:7,screenPageViews:8}],{startDate:'2024-02-28',endDate:'2024-03-01'})
+  assert.deepEqual(result.map(x=>x.date),['20240228','20240229','20240301'])
+  assert.deepEqual(result.map(x=>x.screenPageViews),[0,0,8])
+  assert.equal(result[1].missing,true)
+})
+test('Directory and index aliases are combined and event names are limited to known actions',()=>{
+  const other={...row,pagePath:'/en'+p.path+'/index.html'}
+  const r=summarize(pages,{...raw,pages:[row,other],events:['bs_to_jobs','bs_to_statics','bs_unrecognized'].map(eventName=>({...other,eventName,activeUsers:1,eventCount:2}))},true)
+  assert.equal(r.pages[0].pv,14)
+  assert.deepEqual(r.flow,[['review → jobs',2],['review → statics',2]])
+  assert.equal(r.actions.length,2)
+})
+test('Partial settings must not produce demo results',t=>{
+  const keys=['GA4_PROPERTY_ID','GOOGLE_SERVICE_ACCOUNT_JSON','GOOGLE_APPLICATION_CREDENTIALS']
+  const old=keys.map(k=>process.env[k])
+  t.after(()=>keys.forEach((k,i)=>{if(old[i]===undefined)delete process.env[k];else process.env[k]=old[i]}))
+  for(const k of keys)delete process.env[k]
+  assert.equal(configuration(),'missing')
+  process.env.GA4_PROPERTY_ID='123'
+  assert.equal(configuration(),'invalid')
+  process.env.GOOGLE_APPLICATION_CREDENTIALS='example'
+  assert.equal(configuration(),'ready')
 })
 test('Combine translations, keep zero rows in denominator, count clicks separately',()=>{
   const r=summarize(pages,raw,true)
@@ -29,6 +53,14 @@ test('Public allowlist strips low counts, queries, events and numeric metrics',(
   assert.equal(d.articles.length,1)
   assert.deepEqual(d.articles[0],p)
   assert.doesNotMatch(JSON.stringify(d),/small|private-query|eventCount|screenPageViews|activeUsers|"pv"|bs_to_tools/)
+})
+test('Offline public build restores rankings and original dates without raw GA4 data',()=>{
+  const data=assemble(catalog,ranges,example(catalog,ranges))
+  const saved=snapshot(data)
+  assert.doesNotMatch(JSON.stringify(saved),/screenPageViews|eventCount|activeUsers|"pv"|query|title|private/)
+  assert.deepEqual(restoreSnapshot(saved,catalog),data)
+  assert.deepEqual(restoreSnapshot(saved,[]).periods[30].tools,[])
+  assert.throws(()=>restoreSnapshot({...saved,endDate:'wrong'},catalog))
 })
 test('Public API requests never request event data or search',async()=>{
   process.env.GA4_PROPERTY_ID='1234'
