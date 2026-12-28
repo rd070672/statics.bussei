@@ -1,0 +1,65 @@
+const $=s=>document.querySelector(s)
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const names={review:'Review',notes:'Notes',tools:'Tools',ai:'AI',portal:'Portal'}
+const tag=s=>'<span class="tag '+s+'">'+names[s]+'</span>'
+const link=p=>'<a href="https://'+p.site+'.bussei.jp'+esc(p.path)+'">'+esc(p.title)+'</a>'
+const local=location.hostname==='127.0.0.1'
+const admin=local&&location.pathname==='/admin/'
+const en=document.documentElement.lang==='en'
+function setTheme(dark){
+  document.documentElement.classList.toggle('dark',dark)
+  $('#theme').setAttribute('aria-checked',String(dark))
+}
+try{setTheme(localStorage.getItem('theme')==='dark')}catch{}
+$('#theme').onclick=()=>{
+  const dark=!document.documentElement.classList.contains('dark')
+  setTheme(dark)
+  try{localStorage.setItem('theme',dark?'dark':'light')}catch{}
+}
+$('#locale').onclick=e=>{e.currentTarget.hash=location.hash}
+function ranking(r){
+  const sections=en?[['articles','Most read','By views'],['tools','Tools and data','By views'],['rising','Trending','By gain in views'],['fields','Popular fields','By total views']]:[['articles','よく読まれた記事','閲覧数順'],['tools','人気のツール・データ','閲覧数順'],['rising','急上昇','前期間からの閲覧増加数順'],['fields','注目の分野','分野別の総閲覧数順']]
+  const more=en?'Show all ＋':'すべて見る ＋'
+  $('#content').innerHTML='<div class="grid">'+sections.map(([key,title,unit])=>
+    '<section><h2>'+title+'<small>'+unit+'</small></h2><ol>'+
+    (r[key].map((p,i)=>'<li '+(i>=5?'hidden':'')+'><strong>'+String(i+1).padStart(2,'0')+'</strong><div>'+
+    (p.title?link(p):esc(p.field))+'<div class="sub">'+tag(p.site)+(p.title?esc(p.field):'')+'</div></div></li>').join('')||'<p>'+(en?'No qualifying results.':'集計条件を満たす項目はありません。')+'</p>')+
+    '</ol>'+(r[key].length>5?'<button class="more">'+more+'</button>':'')+'</section>').join('')+'</div>'+
+    (en?'<p>Up to 15 items with at least 10 views. Japanese and English views are combined. Titles and fields follow the Japanese catalog. Trending compares the previous period of equal length.</p>':'<p>期間中に10回以上閲覧された項目を最大15件掲載します。日本語版と英語版は合算し、記事は主分野で集計します。急上昇は直前の同じ日数と比較しています。</p>')
+  document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{
+    b.parentElement.querySelectorAll('li:nth-child(n+6)').forEach(l=>l.hidden=!l.hidden)
+    b.textContent=b.textContent.includes('＋')?(en?'Collapse −':'閉じる −'):more
+  })
+}
+async function init(){
+  if(admin){
+    $('.bussei-language').hidden=true
+    document.body.classList.remove('series-entrance')
+    $('.local-nav').hidden=true
+    $('main').classList.remove('VPHome')
+    $('.top').style.marginTop='24px'
+    $('#eyebrow').textContent='BUSSEI.JP　/　ANALYTICS'
+    $('h1').textContent='アクセス解析'
+  }
+  const res=await fetch(admin?'/admin/data.json':'/ranking.json')
+  if(!res.ok)throw Error()
+  const data=await res.json()
+  if(data.demo)$('#alert').innerHTML=en?'<b>Demo</b>　All counts and rankings are simulated.':'<b>デモ表示</b>　数値と順位は動作確認用の架空データです。'
+  if(local)$('#alert').innerHTML+='<a href="'+(admin?'/':'/admin/')+'">'+(admin?'公開画面の確認':en?'Admin (JP)':'管理画面')+' →</a>'
+  for(const warning of data.warnings||[])$('#alert').innerHTML+='<div>'+esc(warning)+'</div>'
+  const draw=admin?(await import('/admin.js')).dashboard:ranking
+  $('#updated').textContent=(en?'Updated　':'更新　')+new Date(data.updated).toLocaleString(en?'en-GB':'ja-JP')
+  function show(n){
+    const r=data.periods[n]
+    document.querySelectorAll('#period button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n))
+    $('#date').textContent=r.startDate+'　—　'+r.endDate
+    draw(r,{$,esc,tag,names,link})
+  }
+  $('#period').onclick=e=>{if(e.target.dataset.n)show(e.target.dataset.n)}
+  show(30)
+}
+init().catch(err=>{
+  console.error(err)
+  $('#period').hidden=true
+  $('#content').innerHTML=en?'<section>Rankings are currently unavailable.</section>':'<section><h2>統計を取得できませんでした</h2><p>'+(local?'接続設定・プロパティ番号・閲覧権限と起動端末のログをご確認ください。':'現在、集計データを準備しています。')+'</p></section>'
+})

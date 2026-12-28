@@ -1,0 +1,9 @@
+private/
+dist/
+.env*
+*.pem
+*.key
+*credentials*.json
+*account*.json
+node_modules/
+*.log

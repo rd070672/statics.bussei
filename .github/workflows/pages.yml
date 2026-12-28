@@ -1,0 +1,87 @@
+name: Bussei statistics
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: '25 22 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: statics-pages
+  cancel-in-progress: false
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: statics-bussei
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rd070672/review.bussei
+          path: review-bussei
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rd070672/notes.bussei
+          path: notes-bussei
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rd070672/tools.bussei
+          path: tools-bussei
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rd070672/ai.bussei
+          path: ai-bussei
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node catalog.mjs
+        working-directory: statics-bussei
+      - uses: actions/upload-artifact@v4
+        with:
+          name: catalog
+          path: statics-bussei/private/catalog.json
+          retention-days: 1
+
+  build:
+    needs: catalog
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: actions/download-artifact@v4
+        with:
+          name: catalog
+          path: private
+      - run: node --test report.test.mjs
+      - run: node build.mjs
+        env:
+          GA4_PROPERTY_ID: ${{ secrets.GA4_PROPERTY_ID }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4

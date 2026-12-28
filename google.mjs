@@ -1,0 +1,107 @@
+import { sign } from 'node:crypto'
+import { readFileSync } from 'node:fs'
+import { hosts } from './report.mjs'
+
+export function configured() {
+  return Boolean(process.env.GA4_PROPERTY_ID && (process.env.GOOGLE_APPLICATION_CREDENTIALS || process.env.GOOGLE_SERVICE_ACCOUNT_JSON))
+}
+async function post(url,body,token) {
+  const res=await fetch(url,{
+    method:'POST',signal:AbortSignal.timeout(45000),
+    headers:token?{Authorization:'Bearer '+token,'Content-Type':'application/json'}:{},
+    body:token?JSON.stringify(body):body
+  })
+  if(!res.ok) throw Error(new URL(url).hostname+' HTTP '+res.status)
+  return res.json()
+}
+async function authorize(search) {
+  const key=JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON || readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS,'utf8'))
+  const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64url')
+  const aud='https://oauth2.googleapis.com/token'
+  const scope='https://www.googleapis.com/auth/analytics.readonly'+(search?' https://www.googleapis.com/auth/webmasters.readonly':'')
+  const iat=Math.floor(Date.now()/1000)
+  const jwt=encode({alg:'RS256',typ:'JWT'})+'.'+encode({iss:key.client_email,scope,aud,iat,exp:iat+3500})
+  const assertion=jwt+'.'+sign('RSA-SHA256',Buffer.from(jwt),key.private_key).toString('base64url')
+  const res=await post(aud,new URLSearchParams({grant_type:'urn:ietf:params:oauth:grant-type:jwt-bearer',assertion}))
+  if(!res.access_token) throw Error('OAuth')
+  return res.access_token
+}
+export async function readReports(ranges,admin,send=post,token=null) {
+  const property=process.env.GA4_PROPERTY_ID
+  if(!/^\d+$/.test(property)) throw Error('GA4_PROPERTY_ID')
+  const search=admin && process.env.SEARCH_CONSOLE_SITE
+  token ??= await authorize(search)
+  const url='https://analyticsdata.googleapis.com/v1beta/properties/'+property+':runReport'
+  const filter=(fieldName,values)=>({filter:{fieldName,inListFilter:{values}}})
+  const warnings=new Set()
+  async function report(range,dims,metrics,extra) {
+    const expressions=[filter('hostName',Object.keys(hosts))]
+    if(extra) expressions.push(extra)
+    const rows=[]
+    while(true){
+      const res=await send(url,{
+        dateRanges:[range],dimensions:dims.map(name=>({name})),metrics:metrics.map(name=>({name})),
+        dimensionFilter:{andGroup:{expressions}},limit:'50000',offset:String(rows.length),
+        orderBys:dims.map(dimensionName=>({dimension:{dimensionName}}))
+      },token)
+      if(res.metadata?.dataLossFromOtherRow || res.metadata?.subjectToThresholding || res.metadata?.samplingMetadatas?.length)
+        warnings.add('GA4 の集約・しきい値・サンプリングが適用される場合があります。')
+      for(const r of res.rows||[]) {
+        const row={}
+        dims.forEach((k,i)=>row[k]=r.dimensionValues[i].value)
+        metrics.forEach((k,i)=>row[k]=Number(r.metricValues[i].value))
+        rows.push(row)
+      }
+      if(!res.rows?.length || rows.length>=res.rowCount) return rows
+    }
+  }
+  const out={}
+  for(const [days,{current,previous}] of Object.entries(ranges)){
+    const q=(d,m,e)=>report(current,d,m,e)
+    const path=['hostName','pagePath']
+    const pv=['screenPageViews']
+    const r=out[days]={}
+    r.pages=await q(path,admin?[...pv,'activeUsers','userEngagementDuration']:pv)
+    r.previous=await report(previous,path,pv)
+    if(!admin) continue
+    const totals=[...pv,'activeUsers','sessions','engagementRate','userEngagementDuration']
+    r.total=(await q([],totals))[0]||{}
+    r.before=(await report(previous,[],totals))[0]||{}
+    r.daily=await q(['date'],[...pv,'activeUsers'])
+    r.hours=await q(['dayOfWeek','hour'],pv)
+    r.events=await q([...path,'eventName'],['eventCount','activeUsers'],
+      {filter:{fieldName:'eventName',stringFilter:{matchType:'BEGINS_WITH',value:'bs_'}}})
+    // Collapse referrers to site labels before returning any results to the browser.
+    const moves=await q(['pageReferrer','hostName','eventName'],['eventCount'],
+      {andGroup:{expressions:[
+        filter('eventName',['page_view',...Object.values(hosts).map(s=>'bs_to_'+s)]),
+        {filter:{fieldName:'pageReferrer',stringFilter:{matchType:'PARTIAL_REGEXP',value:'^https?://((notes|review|tools|ai)\\.)?bussei\\.jp/'}}}
+      ]}})
+    r.arrivals=[]
+    r.routes=[]
+    const arrivals=new Map(),routes=new Map()
+    for(const m of moves){
+      let src
+      try{src=hosts[new URL(m.pageReferrer).hostname]}catch{continue}
+      const via=hosts[m.hostName]
+      if(!src||!via||src===via)continue
+      const view=m.eventName==='page_view'
+      const id=src+' → '+via+(view?'':' → '+m.eventName.slice(6))
+      const counts=view?arrivals:routes
+      counts.set(id,(counts.get(id)||0)+m.eventCount)
+    }
+    r.arrivals=[...arrivals]
+    r.routes=[...routes]
+    for(const dim of ['sessionDefaultChannelGroup','country','deviceCategory','operatingSystem','newVsReturning','hostName']){
+      r[dim]=await q([dim],['sessions','activeUsers',...pv])
+    }
+    if(search) {
+      try {
+        const result=await send('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(search)+'/searchAnalytics/query',
+          {...current,dimensions:['query'],rowLimit:250},token)
+        r.search=result.rows||[]
+      } catch {warnings.add('Search Console 取得失敗。サイト名と閲覧権限を確認してください。')}
+    }
+  }
+  return {out,warnings:[...warnings]}
+}
