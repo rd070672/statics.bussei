@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-28T13:28:04.468Z",
-  "endDate": "2026-12-27",
+  "updated": "2026-12-28T21:21:51.014Z",
+  "endDate": "2026-12-28",
   "ranks": {
     "7": {
       "articles": [],
@@ -27,6 +27,10 @@
         ],
         [
           "tools",
+          "/tools/crystal-ai"
+        ],
+        [
+          "tools",
           "/tools/fdtd"
         ],
         [
@@ -43,7 +47,7 @@
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/phase-field"
         ]
       ],
       "rising": [
@@ -69,6 +73,10 @@
         ],
         [
           "tools",
+          "/tools/crystal-ai"
+        ],
+        [
+          "tools",
           "/tools/fdtd"
         ],
         [
@@ -81,21 +89,17 @@
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/trajectory"
         ],
         [
           "tools",
-          "/tools/trajectory"
+          "/tools/phase-field"
         ]
       ],
       "fields": [
         [
           "tools",
           "材料シミュレーション"
-        ],
-        [
-          "ai",
-          "Data & AI"
         ],
         [
           "tools",
@@ -106,20 +110,16 @@
           "結晶構造・回折"
         ],
         [
-          "tools",
-          "磁性・電磁気"
+          "ai",
+          "Data & AI"
         ],
         [
           "notes",
           "理論・計算"
         ],
         [
-          "review",
-          "量子物性"
-        ],
-        [
-          "review",
-          "材料科学"
+          "tools",
+          "磁性・電磁気"
         ]
       ]
     },
@@ -148,6 +148,10 @@
         ],
         [
           "tools",
+          "/tools/crystal-ai"
+        ],
+        [
+          "tools",
           "/tools/micromagnetics"
         ],
         [
@@ -172,7 +176,7 @@
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/phase-field"
         ]
       ],
       "rising": [
@@ -198,6 +202,10 @@
         ],
         [
           "tools",
+          "/tools/crystal-ai"
+        ],
+        [
+          "tools",
           "/tools/micromagnetics"
         ],
         [
@@ -222,7 +230,7 @@
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/phase-field"
         ]
       ],
       "fields": [
@@ -251,12 +259,12 @@
           "量子物性"
         ],
         [
-          "tools",
-          "磁性・電磁気"
-        ],
-        [
           "notes",
           "理論・計算"
+        ],
+        [
+          "tools",
+          "磁性・電磁気"
         ],
         [
           "review",
@@ -289,6 +297,10 @@
         ],
         [
           "tools",
+          "/tools/crystal-ai"
+        ],
+        [
+          "tools",
           "/tools/micromagnetics"
         ],
         [
@@ -313,7 +325,7 @@
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/phase-field"
         ]
       ],
       "rising": [
@@ -339,6 +351,10 @@
         ],
         [
           "tools",
+          "/tools/crystal-ai"
+        ],
+        [
+          "tools",
           "/tools/micromagnetics"
         ],
         [
@@ -363,7 +379,7 @@
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/phase-field"
         ]
       ],
       "fields": [
@@ -392,12 +408,12 @@
           "量子物性"
         ],
         [
-          "tools",
-          "磁性・電磁気"
-        ],
-        [
           "notes",
           "理論・計算"
+        ],
+        [
+          "tools",
+          "磁性・電磁気"
         ],
         [
           "review",
