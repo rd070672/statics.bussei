@@ -1,6 +1,7 @@
 import {existsSync,mkdirSync,readFileSync,copyFileSync,writeFileSync,renameSync} from 'node:fs'
 import {windows,assemble,snapshot,restoreSnapshot} from './report.mjs'
 import {configured,readReports} from './google.mjs'
+import {writeSitemap} from './sitemap.mjs'
 
 const catalog=JSON.parse(readFileSync('private/catalog.json','utf8'))
 const file='public-ranks.json'
@@ -42,6 +43,7 @@ if(configured()){
 }
 mkdirSync('dist',{recursive:true})
 mkdirSync('dist/en',{recursive:true})
-copyFileSync('web/en/index.html','dist/en/index.html')
-for(const name of ['index.html','app.js','style.css','brand.css','particles.png','bussei.svg','CNAME'])copyFileSync('web/'+name,'dist/'+name)
+const pages=['index.html','en/index.html']
+for(const name of [...pages,'app.js','style.css','brand.css','particles.png','bussei.svg','CNAME'])copyFileSync('web/'+name,'dist/'+name)
 writeFileSync('dist/ranking.json',JSON.stringify(data))
+writeSitemap('dist',pages)
