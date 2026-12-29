@@ -1,409 +1,656 @@
 {
-  "updated": "2026-12-29T21:31:58.714Z",
+  "updated": "2026-12-29T21:35:28.128Z",
   "endDate": "2026-12-29",
   "ranks": {
     "7": {
-      "articles": [],
+      "articles": [
+        [
+          "notes",
+          "/exp/sr-xafs",
+          5
+        ],
+        [
+          "review",
+          "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
+          3
+        ],
+        [
+          "notes",
+          "/calc/wannier",
+          3
+        ],
+        [
+          "notes",
+          "/calc/amorphous-moment",
+          3
+        ]
+      ],
       "tools": [
         [
           "tools",
-          "/tools/dft"
+          "/tools/dft",
+          27
         ],
         [
           "tools",
-          "/tools/md"
+          "/tools/md",
+          27
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/crystal-ai",
+          17
         ],
         [
           "tools",
-          "/tools/micromagnetics"
+          "/tools/micromagnetics",
+          16
         ]
       ],
       "rising": [
         [
           "tools",
-          "/tools/dft"
+          "/tools/dft",
+          27,
+          19
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/crystal-ai",
+          17,
+          17
         ],
         [
           "tools",
-          "/tools/md"
+          "/tools/md",
+          27,
+          14
         ],
         [
           "tools",
-          "/tools/micromagnetics"
+          "/tools/micromagnetics",
+          16,
+          13
         ]
       ],
       "fields": [
         [
           "tools",
-          "材料シミュレーション"
+          "材料シミュレーション",
+          119
         ],
         [
           "notes",
-          "理論・計算"
+          "理論・計算",
+          55
         ],
         [
           "notes",
-          "実験"
+          "実験",
+          23
         ],
         [
           "notes",
-          "データサイエンス"
+          "データサイエンス",
+          20
         ],
         [
           "tools",
-          "結晶構造・回折"
+          "結晶構造・回折",
+          18
         ],
         [
           "ai",
-          "Data & AI"
+          "Data & AI",
+          16
         ],
         [
           "tools",
-          "構造モデリング・データ解析"
+          "構造モデリング・データ解析",
+          15
         ],
         [
           "review",
-          "量子物性"
+          "量子物性",
+          15
         ],
         [
           "tools",
-          "磁性・電磁気"
+          "磁性・電磁気",
+          14
         ],
         [
           "notes",
-          "周期表"
+          "周期表",
+          11
         ]
-      ]
+      ],
+      "summary": {
+        "articles": 157,
+        "tools": 192,
+        "comparable": true,
+        "daily": [
+          100,
+          36,
+          118,
+          68,
+          44,
+          70,
+          235
+        ]
+      }
     },
     "30": {
-      "articles": [],
+      "articles": [
+        [
+          "notes",
+          "/exp/sr-xafs",
+          9
+        ],
+        [
+          "review",
+          "/topic/2612/2026-12-20_disorder-electron-transport-high-entropy-alloys",
+          5
+        ],
+        [
+          "review",
+          "/topic/2605/2026-05_EIS-RL-AutoREC",
+          4
+        ],
+        [
+          "notes",
+          "/sys/access-analysis",
+          4
+        ],
+        [
+          "review",
+          "/topic/2604/2026-04_quasicrystal-cutproject-DFT",
+          4
+        ],
+        [
+          "review",
+          "/topic/2604/2026-04_GeSbTe-crystallization",
+          3
+        ],
+        [
+          "review",
+          "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
+          3
+        ],
+        [
+          "notes",
+          "/calc/wannier",
+          3
+        ],
+        [
+          "notes",
+          "/calc/dft-td",
+          3
+        ],
+        [
+          "notes",
+          "/calc/amorphous-moment",
+          3
+        ],
+        [
+          "review",
+          "/topic/2612/2026-12-21_quantum-phase-space-lithography",
+          3
+        ]
+      ],
       "tools": [
         [
           "tools",
-          "/tools/md"
+          "/tools/md",
+          40
         ],
         [
           "tools",
-          "/tools/dft"
+          "/tools/dft",
+          35
         ],
         [
           "tools",
-          "/tools/electromagnetics"
+          "/tools/electromagnetics",
+          24
         ],
         [
           "tools",
-          "/tools/monte-carlo"
+          "/tools/monte-carlo",
+          23
         ],
         [
           "tools",
-          "/tools/micromagnetics"
+          "/tools/micromagnetics",
+          19
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/crystal-ai",
+          17
         ],
         [
           "tools",
-          "/tools/fdtd"
+          "/tools/fdtd",
+          17
         ],
         [
           "tools",
-          "/tools/plasma"
+          "/tools/plasma",
+          17
         ],
         [
           "tools",
-          "/tools/trajectory"
+          "/tools/trajectory",
+          14
         ],
         [
           "ai",
-          "/local"
+          "/local",
+          13
         ],
         [
           "ai",
-          "/ml"
+          "/ml",
+          13
         ],
         [
           "tools",
-          "/tools/crystal"
+          "/tools/crystal",
+          13
         ],
         [
           "tools",
-          "/tools/phase-field"
+          "/tools/phase-field",
+          11
         ]
       ],
-      "rising": [
-        [
-          "tools",
-          "/tools/md"
-        ],
-        [
-          "tools",
-          "/tools/dft"
-        ],
-        [
-          "tools",
-          "/tools/electromagnetics"
-        ],
-        [
-          "tools",
-          "/tools/monte-carlo"
-        ],
-        [
-          "tools",
-          "/tools/micromagnetics"
-        ],
-        [
-          "tools",
-          "/tools/crystal-ai"
-        ],
-        [
-          "tools",
-          "/tools/fdtd"
-        ],
-        [
-          "tools",
-          "/tools/plasma"
-        ],
-        [
-          "tools",
-          "/tools/trajectory"
-        ],
-        [
-          "ai",
-          "/local"
-        ],
-        [
-          "ai",
-          "/ml"
-        ],
-        [
-          "tools",
-          "/tools/crystal"
-        ],
-        [
-          "tools",
-          "/tools/phase-field"
-        ]
-      ],
+      "rising": [],
       "fields": [
         [
           "tools",
-          "材料シミュレーション"
+          "材料シミュレーション",
+          210
         ],
         [
           "ai",
-          "Data & AI"
+          "Data & AI",
+          93
         ],
         [
           "notes",
-          "理論・計算"
+          "理論・計算",
+          65
         ],
         [
           "review",
-          "量子物性"
+          "量子物性",
+          30
         ],
         [
           "tools",
-          "結晶構造・回折"
+          "結晶構造・回折",
+          27
         ],
         [
           "notes",
-          "実験"
+          "実験",
+          27
         ],
         [
           "review",
-          "材料科学"
+          "材料科学",
+          24
         ],
         [
           "notes",
-          "データサイエンス"
+          "データサイエンス",
+          21
         ],
         [
           "tools",
-          "構造モデリング・データ解析"
+          "構造モデリング・データ解析",
+          21
         ],
         [
           "tools",
-          "磁性・電磁気"
+          "磁性・電磁気",
+          21
         ],
         [
           "review",
-          "磁性"
+          "磁性",
+          16
         ],
         [
           "notes",
-          "周期表"
+          "周期表",
+          12
         ]
-      ]
+      ],
+      "summary": {
+        "articles": 243,
+        "tools": 389,
+        "comparable": false,
+        "daily": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          40,
+          56,
+          46,
+          112,
+          158,
+          206,
+          221,
+          100,
+          36,
+          118,
+          68,
+          44,
+          70,
+          235
+        ]
+      }
     },
     "90": {
-      "articles": [],
+      "articles": [
+        [
+          "notes",
+          "/exp/sr-xafs",
+          9
+        ],
+        [
+          "review",
+          "/topic/2612/2026-12-20_disorder-electron-transport-high-entropy-alloys",
+          5
+        ],
+        [
+          "review",
+          "/topic/2605/2026-05_EIS-RL-AutoREC",
+          4
+        ],
+        [
+          "notes",
+          "/sys/access-analysis",
+          4
+        ],
+        [
+          "review",
+          "/topic/2604/2026-04_quasicrystal-cutproject-DFT",
+          4
+        ],
+        [
+          "review",
+          "/topic/2604/2026-04_GeSbTe-crystallization",
+          3
+        ],
+        [
+          "review",
+          "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
+          3
+        ],
+        [
+          "notes",
+          "/calc/wannier",
+          3
+        ],
+        [
+          "notes",
+          "/calc/dft-td",
+          3
+        ],
+        [
+          "notes",
+          "/calc/amorphous-moment",
+          3
+        ],
+        [
+          "review",
+          "/topic/2612/2026-12-21_quantum-phase-space-lithography",
+          3
+        ]
+      ],
       "tools": [
         [
           "tools",
-          "/tools/md"
+          "/tools/md",
+          40
         ],
         [
           "tools",
-          "/tools/dft"
+          "/tools/dft",
+          35
         ],
         [
           "tools",
-          "/tools/electromagnetics"
+          "/tools/electromagnetics",
+          24
         ],
         [
           "tools",
-          "/tools/monte-carlo"
+          "/tools/monte-carlo",
+          23
         ],
         [
           "tools",
-          "/tools/micromagnetics"
+          "/tools/micromagnetics",
+          19
         ],
         [
           "tools",
-          "/tools/crystal-ai"
+          "/tools/crystal-ai",
+          17
         ],
         [
           "tools",
-          "/tools/fdtd"
+          "/tools/fdtd",
+          17
         ],
         [
           "tools",
-          "/tools/plasma"
+          "/tools/plasma",
+          17
         ],
         [
           "tools",
-          "/tools/trajectory"
+          "/tools/trajectory",
+          14
         ],
         [
           "ai",
-          "/local"
+          "/local",
+          13
         ],
         [
           "ai",
-          "/ml"
+          "/ml",
+          13
         ],
         [
           "tools",
-          "/tools/crystal"
+          "/tools/crystal",
+          13
         ],
         [
           "tools",
-          "/tools/phase-field"
+          "/tools/phase-field",
+          11
         ]
       ],
-      "rising": [
-        [
-          "tools",
-          "/tools/md"
-        ],
-        [
-          "tools",
-          "/tools/dft"
-        ],
-        [
-          "tools",
-          "/tools/electromagnetics"
-        ],
-        [
-          "tools",
-          "/tools/monte-carlo"
-        ],
-        [
-          "tools",
-          "/tools/micromagnetics"
-        ],
-        [
-          "tools",
-          "/tools/crystal-ai"
-        ],
-        [
-          "tools",
-          "/tools/fdtd"
-        ],
-        [
-          "tools",
-          "/tools/plasma"
-        ],
-        [
-          "tools",
-          "/tools/trajectory"
-        ],
-        [
-          "ai",
-          "/local"
-        ],
-        [
-          "ai",
-          "/ml"
-        ],
-        [
-          "tools",
-          "/tools/crystal"
-        ],
-        [
-          "tools",
-          "/tools/phase-field"
-        ]
-      ],
+      "rising": [],
       "fields": [
         [
           "tools",
-          "材料シミュレーション"
+          "材料シミュレーション",
+          210
         ],
         [
           "ai",
-          "Data & AI"
+          "Data & AI",
+          93
         ],
         [
           "notes",
-          "理論・計算"
+          "理論・計算",
+          65
         ],
         [
           "review",
-          "量子物性"
+          "量子物性",
+          30
         ],
         [
           "tools",
-          "結晶構造・回折"
+          "結晶構造・回折",
+          27
         ],
         [
           "notes",
-          "実験"
+          "実験",
+          27
         ],
         [
           "review",
-          "材料科学"
+          "材料科学",
+          24
         ],
         [
           "notes",
-          "データサイエンス"
+          "データサイエンス",
+          21
         ],
         [
           "tools",
-          "構造モデリング・データ解析"
+          "構造モデリング・データ解析",
+          21
         ],
         [
           "tools",
-          "磁性・電磁気"
+          "磁性・電磁気",
+          21
         ],
         [
           "review",
-          "磁性"
+          "磁性",
+          16
         ],
         [
           "notes",
-          "周期表"
+          "周期表",
+          12
         ]
-      ]
+      ],
+      "summary": {
+        "articles": 243,
+        "tools": 389,
+        "comparable": false,
+        "daily": [
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          null,
+          40,
+          56,
+          46,
+          112,
+          158,
+          206,
+          221,
+          100,
+          36,
+          118,
+          68,
+          44,
+          70,
+          235
+        ]
+      }
     }
   }
 }

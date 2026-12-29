@@ -48,19 +48,38 @@ test('Combine translations, keep zero rows in denominator, count clicks separate
   assert.deepEqual(r.flow,[['review → tools',3]])
   assert.equal(r.pages[0].events.to_tools.u,2)
 })
-test('Public allowlist strips low counts, queries, events and numeric metrics',()=>{
-  const d=summarize(pages,raw,false)
+test('Public ranks expose only eligible PV and include unlisted pages in shares',()=>{
+  const d=summarize(pages,{...raw,pages:[...raw.pages.slice(0,2),{...raw.pages[2],screenPageViews:2}]},false)
   assert.equal(d.articles.length,1)
-  assert.deepEqual(d.articles[0],p)
-  assert.doesNotMatch(JSON.stringify(d),/small|private-query|eventCount|screenPageViews|activeUsers|"pv"|bs_to_tools/)
+  assert.deepEqual(d.articles[0],{...p,pv:14})
+  assert.equal(d.summary.articles,16)
+  assert.equal(d.fields[0].pv,16)
+  assert.doesNotMatch(JSON.stringify(d),/small|private-query|eventCount|screenPageViews|activeUsers|"old"|bs_to_tools/)
+})
+test('Article cutoff, tool cutoff and prior-period coverage',()=>{
+  const t={...p,site:'tools',path:'/simulation'}
+  const tool={hostName:'tools.bussei.jp',pagePath:t.path,screenPageViews:10}
+  const input={pages:[{...row,screenPageViews:3},tool],previous:[{...tool,screenPageViews:6}]}
+  const d=summarize([p,t],input,false)
+  assert.equal(d.articles[0].pv,3)
+  assert.equal(d.tools[0].pv,10)
+  assert.deepEqual(d.rising,[])
+  assert.equal(summarize([p,t],{...input,comparable:true},false).rising[0].gain,4)
+  tool.screenPageViews=9
+  assert.deepEqual(summarize([p,t],input,false).tools,[])
 })
 test('Offline public build restores rankings and original dates without raw GA4 data',()=>{
   const data=assemble(catalog,ranges,example(catalog,ranges))
   const saved=snapshot(data)
-  assert.doesNotMatch(JSON.stringify(saved),/screenPageViews|eventCount|activeUsers|"pv"|query|title|private/)
+  assert.doesNotMatch(JSON.stringify(saved),/screenPageViews|eventCount|activeUsers|query|title|private/)
   assert.deepEqual(restoreSnapshot(saved,catalog),data)
   assert.deepEqual(restoreSnapshot(saved,[]).periods[30].tools,[])
   assert.throws(()=>restoreSnapshot({...saved,endDate:'wrong'},catalog))
+  saved.ranks[30].summary.daily[0]='private'
+  assert.throws(()=>restoreSnapshot(saved,catalog),/Invalid PV/)
+  delete saved.ranks[30].summary
+  saved.ranks[30].articles=saved.ranks[30].articles.map(pair=>pair.slice(0,2))
+  assert.equal(restoreSnapshot(saved,catalog).periods[30].articles[0].pv,undefined)
 })
 test('Public API requests never request event data or search',async()=>{
   process.env.GA4_PROPERTY_ID='1234'
@@ -68,12 +87,20 @@ test('Public API requests never request event data or search',async()=>{
   const mock=async(url,q)=>{
     assert.ok(url.endsWith('/1234:runReport'))
     calls.push(q)
+    if(q.dimensions[0].name==='date')return {rows:Array.from({length:14},(_,i)=>({
+      dimensionValues:[{value:String(20261218+i)}],metricValues:[{value:'50'}]
+    }))}
     return {rowCount:2,rows:[{dimensionValues:[{value:row.hostName},{value:p.path}],metricValues:[{value:'7'}]}]}
   }
   const result=await readReports(ranges,false,mock,'stub')
-  assert.equal(calls.length,12)
+  assert.equal(calls.length,13)
   assert.ok(calls.every(c=>c.metrics.length===1&&c.metrics[0].name==='screenPageViews'&&c.dimensionFilter.andGroup.expressions[0].filter.inListFilter.values.length===5))
-  assert.equal(assemble(catalog,ranges,result).periods[30].articles.length,1)
+  const data=assemble(catalog,ranges,result).periods
+  assert.equal(data[30].articles.length,1)
+  assert.equal(data[30].summary.daily[0],null)
+  assert.equal(data[30].summary.daily.at(-1),50)
+  assert.equal(data[30].summary.comparable,false)
+  assert.equal(data[7].summary.comparable,true)
 })
 test('Admin API tolerates missing rows and optional Search Console',async()=>{
   process.env.GA4_PROPERTY_ID='1234'

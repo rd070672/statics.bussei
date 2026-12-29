@@ -27,7 +27,7 @@ ${strip}
 <nav class="local-nav" aria-label="${t('利用統計','Statistics')}"><div class="wrap"><a href="/${prefix}">Statics</a><a href="#content">${t('ランキング','Rankings')}</a><a href="https://bussei.jp/${prefix}contact">${t('お問い合わせ','Contact')}</a></div></nav>
 <main class="VPHome">
 <div class="VPHero VPHomeHero">
-<div class="top wrap"><div><h1 class="heading"><span class="text">Bussei Statics</span></h1><p id="eyebrow">${t('人気記事とツール','Popular articles and tools')}</p><div id="date"></div></div>
+<div class="top wrap"><div><h1 class="heading"><span class="text">Bussei Statics</span></h1><p id="eyebrow">${t('閲覧数と人気ランキング','Page views and rankings')}</p><div id="date"></div></div>
 <div id="period" class="switch">${[7,30,90].map(n=>'<button data-n="'+n+'" aria-pressed="'+(n===30)+'">'+n+t('日間',' days')+'</button>').join('')}</div></div>
 </div>
 <div class="wrap results">
