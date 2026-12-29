@@ -1,6 +1,6 @@
 import { sign } from 'node:crypto'
 import { readFileSync } from 'node:fs'
-import { hosts } from './report.mjs'
+import { calendar, hosts } from './report.mjs'
 
 export function configured() {
   return Boolean(process.env.GA4_PROPERTY_ID && (process.env.GOOGLE_APPLICATION_CREDENTIALS || process.env.GOOGLE_SERVICE_ACCOUNT_JSON))
@@ -68,6 +68,12 @@ export async function readReports(ranges,admin,send=post,token=null) {
     }
   }
   const out={}
+  // One site-wide time series covers all current and comparison windows.
+  const windows=Object.values(ranges)
+  const daily=admin?null:await report({
+    startDate:windows.map(w=>w.previous.startDate).sort()[0],
+    endDate:windows.map(w=>w.current.endDate).sort().at(-1)
+  },['date'],['screenPageViews'])
   for(const [days,{current,previous}] of Object.entries(ranges)){
     const q=(d,m,e)=>report(current,d,m,e)
     const path=['hostName','pagePath']
@@ -75,7 +81,11 @@ export async function readReports(ranges,admin,send=post,token=null) {
     const r=out[days]={}
     r.pages=await q(path,admin?[...pv,'activeUsers','userEngagementDuration']:pv)
     r.previous=await report(previous,path,pv)
-    if(!admin) continue
+    if(!admin){
+      r.daily=calendar(daily,current)
+      r.comparable=[...r.daily,...calendar(daily,previous)].every(day=>!day.missing)
+      continue
+    }
     const totals=[...pv,'activeUsers','sessions','engagementRate','userEngagementDuration']
     r.total=(await q([],totals))[0]||{}
     r.before=(await report(previous,[],totals))[0]||{}

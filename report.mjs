@@ -50,14 +50,22 @@ export function summarize(catalog,raw,admin){
   const sort=(a,b)=>b.pv-a.pv||a.field.localeCompare(b.field,'ja')
   const categories=[...fields.values()].sort(sort)
   if(!admin) {
-    // Explicit allowlist. No GA strings, search terms, raw counts, or source URLs.
-    const eligible=pages.filter(p=>p.pv>=10).sort(sort)
-    const ranks=list=>list.slice(0,15).map(({site,path,title,field})=>({site,path,title,field}))
+    // Only catalog labels and aggregate page views are public.
+    const articles=pages.filter(p=>['review','notes'].includes(p.site))
+    const tools=pages.filter(p=>['tools','ai'].includes(p.site))
+    const sum=list=>list.reduce((total,p)=>total+p.pv,0)
+    const ranks=(list,min)=>list.filter(p=>p.pv>=min).sort(sort).slice(0,15)
+      .map(({site,path,title,field,pv})=>({site,path,title,field,pv}))
+    const comparable=raw.comparable??false
     return {
-      articles:ranks(eligible.filter(p=>['review','notes'].includes(p.site))),
-      tools:ranks(eligible.filter(p=>['tools','ai'].includes(p.site))),
-      rising:ranks(eligible.filter(p=>p.pv>p.old).sort((a,b)=>(b.pv-b.old)-(a.pv-a.old))),
-      fields:categories.filter(f=>f.pv>=10).slice(0,15).map(({site,field})=>({site,field}))
+      summary:{articles:sum(articles),tools:sum(tools),comparable,
+        daily:(raw.daily||[]).map(d=>d.missing?null:d.screenPageViews)},
+      articles:ranks(articles,3),
+      tools:ranks(tools,10),
+      rising:comparable?pages.filter(p=>p.pv>=10 && p.pv>p.old)
+        .sort((a,b)=>(b.pv-b.old)-(a.pv-a.old)||sort(a,b)).slice(0,15)
+        .map(({site,path,title,field,pv,old})=>({site,path,title,field,pv,gain:pv-old})):[],
+      fields:categories.filter(f=>f.pv>=10).slice(0,15).map(({site,field,pv})=>({site,field,pv}))
     }
   }
   const flow=new Map(), actions=new Map()
@@ -89,14 +97,16 @@ export function assemble(catalog,ranges,reports,admin=false){
   return result
 }
 
-// Store only the ordered identifiers. Rejoin titles from the current public catalog on Pages.
+// Rejoin titles from the current public catalog on Pages.
 export function snapshot(data){
   const ranks={}
   for(const n of periods){
     const r=data.periods[n]
     ranks[n]=Object.fromEntries(['articles','tools','rising','fields'].map(k=>[
-      k,r[k].slice(0,15).map(p=>[p.site,k==='fields'?p.field:p.path])
+      k,r[k].slice(0,15).map(p=>k==='fields'?[p.site,p.field,p.pv]:
+        k==='rising'?[p.site,p.path,p.pv,p.gain]:[p.site,p.path,p.pv])
     ]))
+    ranks[n].summary=r.summary
   }
   return {updated:data.updated,endDate:data.periods[7].endDate,ranks}
 }
@@ -108,12 +118,31 @@ export function restoreSnapshot(saved,catalog){
   const data={updated,periods:{}}
   for(const n of periods){
     const r=data.periods[n]={...ranges[n].current}
+    // Older snapshots contain only ranks. Never present absent values as zeros.
+    const summary=ranks[n].summary
+    const count=v=>Number.isSafeInteger(v)&&v>=0
+    if(summary){
+      const {articles,tools,daily,comparable}=summary
+      if(!count(articles)||!count(tools)||typeof comparable!=='boolean'||
+        !Array.isArray(daily)||daily.length!==n||!daily.every(v=>v===null||count(v)))
+        throw Error('Invalid PV summary')
+      r.summary={articles,tools,daily,comparable}
+    }
     for(const k of ['articles','tools','rising','fields']){
-      r[k]=ranks[n][k].slice(0,15).flatMap(([site,key])=>{
+      r[k]=ranks[n][k].slice(0,15).flatMap(([site,key,pv,gain])=>{
         const byField=k==='fields'
         const p=catalog.find(p=>p.site===site && (byField?p.field:p.path)===key)
         if(!p)return []
-        return [byField?{site,field:p.field}:{site,path:p.path,title:p.title,field:p.field}]
+        const entry=byField?{site,field:p.field}:{site,path:p.path,title:p.title,field:p.field}
+        if(summary){
+          if(!count(pv)||pv<(k==='articles'?3:10))throw Error('Invalid ranking PV')
+          entry.pv=pv
+          if(k==='rising'){
+            if(!summary.comparable||!count(gain)||!gain||gain>pv)throw Error('Invalid PV gain')
+            entry.gain=gain
+          }
+        }
+        return [entry]
       })
     }
   }

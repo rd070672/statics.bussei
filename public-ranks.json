@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T15:05:47.331Z",
+  "updated": "2026-12-29T21:31:58.714Z",
   "endDate": "2026-12-29",
   "ranks": {
     "7": {
@@ -62,20 +62,24 @@
           "結晶構造・回折"
         ],
         [
+          "ai",
+          "Data & AI"
+        ],
+        [
           "tools",
           "構造モデリング・データ解析"
+        ],
+        [
+          "review",
+          "量子物性"
         ],
         [
           "tools",
           "磁性・電磁気"
         ],
         [
-          "ai",
-          "Data & AI"
-        ],
-        [
-          "review",
-          "量子物性"
+          "notes",
+          "周期表"
         ]
       ]
     },
@@ -104,10 +108,6 @@
         ],
         [
           "tools",
-          "/tools/plasma"
-        ],
-        [
-          "tools",
           "/tools/crystal-ai"
         ],
         [
@@ -116,7 +116,7 @@
         ],
         [
           "tools",
-          "/tools/crystal"
+          "/tools/plasma"
         ],
         [
           "tools",
@@ -129,6 +129,10 @@
         [
           "ai",
           "/ml"
+        ],
+        [
+          "tools",
+          "/tools/crystal"
         ],
         [
           "tools",
@@ -158,10 +162,6 @@
         ],
         [
           "tools",
-          "/tools/plasma"
-        ],
-        [
-          "tools",
           "/tools/crystal-ai"
         ],
         [
@@ -170,7 +170,7 @@
         ],
         [
           "tools",
-          "/tools/crystal"
+          "/tools/plasma"
         ],
         [
           "tools",
@@ -183,6 +183,10 @@
         [
           "ai",
           "/ml"
+        ],
+        [
+          "tools",
+          "/tools/crystal"
         ],
         [
           "tools",
@@ -203,24 +207,20 @@
           "理論・計算"
         ],
         [
-          "notes",
-          "実験"
+          "review",
+          "量子物性"
         ],
         [
           "tools",
           "結晶構造・回折"
         ],
         [
-          "review",
-          "量子物性"
+          "notes",
+          "実験"
         ],
         [
           "review",
           "材料科学"
-        ],
-        [
-          "tools",
-          "磁性・電磁気"
         ],
         [
           "notes",
@@ -229,6 +229,10 @@
         [
           "tools",
           "構造モデリング・データ解析"
+        ],
+        [
+          "tools",
+          "磁性・電磁気"
         ],
         [
           "review",
@@ -265,10 +269,6 @@
         ],
         [
           "tools",
-          "/tools/plasma"
-        ],
-        [
-          "tools",
           "/tools/crystal-ai"
         ],
         [
@@ -277,7 +277,7 @@
         ],
         [
           "tools",
-          "/tools/crystal"
+          "/tools/plasma"
         ],
         [
           "tools",
@@ -290,6 +290,10 @@
         [
           "ai",
           "/ml"
+        ],
+        [
+          "tools",
+          "/tools/crystal"
         ],
         [
           "tools",
@@ -319,10 +323,6 @@
         ],
         [
           "tools",
-          "/tools/plasma"
-        ],
-        [
-          "tools",
           "/tools/crystal-ai"
         ],
         [
@@ -331,7 +331,7 @@
         ],
         [
           "tools",
-          "/tools/crystal"
+          "/tools/plasma"
         ],
         [
           "tools",
@@ -344,6 +344,10 @@
         [
           "ai",
           "/ml"
+        ],
+        [
+          "tools",
+          "/tools/crystal"
         ],
         [
           "tools",
@@ -364,24 +368,20 @@
           "理論・計算"
         ],
         [
-          "notes",
-          "実験"
+          "review",
+          "量子物性"
         ],
         [
           "tools",
           "結晶構造・回折"
         ],
         [
-          "review",
-          "量子物性"
+          "notes",
+          "実験"
         ],
         [
           "review",
           "材料科学"
-        ],
-        [
-          "tools",
-          "磁性・電磁気"
         ],
         [
           "notes",
@@ -390,6 +390,10 @@
         [
           "tools",
           "構造モデリング・データ解析"
+        ],
+        [
+          "tools",
+          "磁性・電磁気"
         ],
         [
           "review",

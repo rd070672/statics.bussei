@@ -5,7 +5,7 @@ export function example(catalog,ranges) {
   for(const [days,{current}] of Object.entries(ranges)){
     let seed=357+Number(days)
     const rnd=()=>((seed=seed*16807%2147483647)/2147483647)
-    const r=out[days]={pages:[],previous:[],daily:[],hours:[],events:[]}
+    const r=out[days]={pages:[],previous:[],daily:[],comparable:true,hours:[],events:[]}
     let views=0,old=0
     for(const p of catalog) {
       const hostName=Object.keys(hosts).find(h=>hosts[h]===p.site)
