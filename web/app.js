@@ -71,7 +71,7 @@ function bindTrend({daily},startDate){
     if(Object.hasOwn(keys,e.key)){e.preventDefault();select(keys[e.key])}
   }
 }
-function ranking(r){
+function ranking(r,{longerArticles}){
   const s=r.summary
   const sections=[
     ['articles',t('よく読まれた記事','Most read')],
@@ -104,8 +104,14 @@ function ranking(r){
     const empty=rising&&s&&!s.comparable?
       t('直前の同じ日数と比較するための記録が不足しています。','Not enough data to compare two complete periods.'):
       t('掲載条件を満たす項目はありません。','No qualifying results.')
+    let next=''
+    if(key==='articles'&&!rows){
+      next=longerArticles
+        ? '<button type="button" class="more" id="longer-period">'+t('90日間で見る','View 90 days')+'</button>'
+        : '<a href="https://bussei.jp/'+(en?'en/':'')+'#latest">'+t('新着記事を見る','Browse recent articles')+' →</a>'
+    }
     return `<section class="ranking ${key}"><h2>${title}<small>${caption}</small></h2>
-      ${rows?'<ol>'+rows+'</ol>':'<p>'+empty+'</p>'}
+      ${rows?'<ol>'+rows+'</ol>':'<p>'+empty+'</p>'+next}
       ${list.length>5?'<button class="more" aria-expanded="false">'+more+'</button>':''}</section>`
   }
   const more=t('すべて見る ＋','Show all ＋')
@@ -116,7 +122,13 @@ function ranking(r){
     t('日本語版と英語版を合算した順位です。閲覧数は次回の集計後に表示されます。','Rankings combine Japanese and English views. Counts will appear after the next update.')
   $('#content').innerHTML=(s?overview(r):'')+'<div class="grid">'+sections.map(section).join('')+'</div><p>'+note+' '+rules+'</p>'
   if(s)bindTrend(s,r.startDate)
-  document.querySelectorAll('.more').forEach(b=>b.onclick=()=>{
+  const longer=$('#longer-period')
+  if(longer)longer.onclick=()=>{
+    const period=$('#period button[data-n="90"]')
+    period.click()
+    period.focus()
+  }
+  document.querySelectorAll('.more[aria-expanded]').forEach(b=>b.onclick=()=>{
     const expanded=b.getAttribute('aria-expanded')==='true'
     b.parentElement.querySelectorAll('li:nth-child(n+6)').forEach(l=>l.hidden=expanded)
     b.setAttribute('aria-expanded',String(!expanded))
@@ -180,7 +192,8 @@ async function init(){
     const r=data.periods[n]
     document.querySelectorAll('#period button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n==n))
     $('#date').textContent=r.startDate+'　—　'+r.endDate
-    draw(r,{$,esc,tag,names,link})
+    const longerArticles=n!=90&&data.periods[90]?.articles?.length>0
+    draw(r,{$,esc,tag,names,link,longerArticles})
   }
   $('#period').onclick=e=>{if(e.target.dataset.n)show(e.target.dataset.n)}
   show(30)
