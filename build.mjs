@@ -1,3 +1,4 @@
+import {analyticsScript} from './instrument.mjs'
 import {existsSync,mkdirSync,readFileSync,copyFileSync,writeFileSync,renameSync} from 'node:fs'
 import {windows,assemble,snapshot,restoreSnapshot} from './report.mjs'
 import {configured,readReports} from './google.mjs'
@@ -44,6 +45,10 @@ if(configured()){
 mkdirSync('dist',{recursive:true})
 mkdirSync('dist/en',{recursive:true})
 const pages=['index.html','en/index.html']
-for(const name of [...pages,'app.js','style.css','brand.css','particles.png','bussei.svg','CNAME'])copyFileSync('web/'+name,'dist/'+name)
+for(const name of [...pages,'measurement.html','app.js','style.css','brand.css','particles.png','bussei.svg','CNAME'])copyFileSync('web/'+name,'dist/'+name)
+for(const page of pages){
+  const file='dist/'+page
+  writeFileSync(file,readFileSync(file,'utf8').replace('</head>',()=>'<script>'+analyticsScript('https://statics.bussei.jp')+'</script></head>'))
+}
 writeFileSync('dist/ranking.json',JSON.stringify(data))
 writeSitemap('dist',pages)

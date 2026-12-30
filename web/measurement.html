@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex"><title>アクセス解析の設定 | Bussei.jp</title>
+<link rel="stylesheet" href="/brand.css">
+<style>body{margin:10vh auto;max-width:40rem;padding:1.4rem;font:1rem/1.85 system-ui,sans-serif;color:#163453}h1{font-size:1.55rem}button{font:inherit;background:#166962;color:white;border:0;border-radius:.5rem;padding:.5rem 1rem;cursor:pointer}output{font-weight:bold;display:block;margin:1.6rem 0 .6rem}a{color:#155c90}</style>
+<main><a href="https://bussei.jp/">Bussei.jp</a><h1>アクセス解析の設定</h1>
+<p>このブラウザからのアクセスを Bussei.jp の集計から除外できます。停止の設定はサブドメイン共通の Cookie に最長400日間保存されます。開いているページは再読み込み後に反映されます。</p>
+<p lang="en">Pause analytics in this browser across Bussei.jp sites. The opt-out cookie lasts up to 400 days. Reload any open pages for the change to take effect.</p>
+<output aria-live="polite" id="info">JavaScript が必要です。</output>
+<button type="button" hidden></button>
+<p><a href="https://bussei.jp/privacy">プライバシーポリシー</a></p></main>
+<script>
+const button=document.querySelector('button'),info=document.querySelector('output')
+function excluded(){return document.cookie.split(';').some(v=>v.trim()==='bussei_analytics_exclude=1')}
+function show(){
+ const off=excluded()
+ info.textContent=off?'このブラウザは計測対象外です。 / Excluded':'計測除外は未設定です。 / No opt-out'
+ button.textContent=off?'計測を再開する / Resume':'計測を停止する / Pause'
+ button.hidden=false
+}
+button.onclick=()=>{
+ const before=excluded()
+ document.cookie='bussei_analytics_exclude='+(before?'0':'1')+'; Domain=bussei.jp; Path=/; Secure; SameSite=Lax; Max-Age='+(before?0:34560000)
+ show()
+ if(before===excluded())info.textContent='設定を保存できませんでした。 / Unable to save.'
+}
+show()
+</script></html>
