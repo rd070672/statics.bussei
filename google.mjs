@@ -82,6 +82,8 @@ export async function readReports(ranges,admin,send=post,token=null) {
     r.pages=await q(path,admin?[...pv,'activeUsers','userEngagementDuration']:pv)
     r.previous=await report(previous,path,pv)
     if(!admin){
+      // Let GA4 deduplicate across all five hosts and the full date range.
+      r.visitors=(await q([],['totalUsers']))[0]?.totalUsers??null
       r.daily=calendar(daily,current)
       r.comparable=[...r.daily,...calendar(daily,previous)].every(day=>!day.missing)
       continue

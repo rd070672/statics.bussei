@@ -34,6 +34,7 @@ export function example(catalog,ranges) {
     }
     const totals=pv=>({screenPageViews:pv,sessions:Math.round(pv*.51),activeUsers:Math.round(pv*.37),engagementRate:.5+rnd()*.3})
     r.total=totals(views)
+    r.visitors=Math.round(views*.42)
     r.before=totals(old)
     r.arrivals=[['review → notes',days*8],['notes → tools',days*13],['portal → review',days*22]]
     r.routes=[['review → notes → tools',days*3],['portal → review → notes',days*4]]

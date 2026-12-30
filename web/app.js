@@ -24,7 +24,8 @@ const dayDate=(start,i)=>new Date(Date.parse(start)+86400000*i).toLocaleDateStri
   {timeZone:'UTC',month:en?'short':'numeric',day:'numeric'})
 const dayLabel=(start,daily,i)=>dayDate(start,i)+'　'+(daily[i]===null?t('記録なし','No data'):number(daily[i])+' PV')
 function overview({summary,startDate}){
-  const {daily}=summary
+  const {daily,visitors}=summary
+  const hasVisitors=Number.isSafeInteger(visitors)&&visitors>=0
   const count=daily.filter(v=>v!==null).length
   if(!count)return '<section>'+t('この期間の閲覧記録はありません。','No views recorded for this period.')+'</section>'
   const total=daily.reduce((sum,v)=>sum+(v??0),0)
@@ -35,10 +36,12 @@ function overview({summary,startDate}){
   const bars=daily.slice(first,last+1).map((v,i)=>
     '<i aria-hidden="true" style="--height:'+(v===null?0:100*v/(peak||1))+'%"></i>').join('')
   return `<section class="overview" aria-label="${t('閲覧状況','Traffic overview')}">
-    <div class="stat"><h2>${t('5サイトの総閲覧数','Views across 5 sites')}</h2><b>${pv(total)}</b>
-      <small>${t('トップページなどを含む','Includes home pages')}</small></div>
+    <div class="stat"><h2>${t('総閲覧数','Page views')}</h2><b>${pv(total)}</b>
+      <small>${t('5サイトの合計','Across 5 sites')}</small></div>
+    <div class="stat visitors"><h2>${t('訪問者数','Visitors')}</h2><b>${hasVisitors?number(visitors)+t(' <span>人</span>',''):'—'}</b>
+      <small>${hasVisitors?t('<span>期間内の</span>重複を除く','Unique users'):t('データなし','No data')}</small></div>
     <div class="stat"><h2>${t('1日平均','Daily average')}</h2><b>${pv(total/count)}</b>
-      <small>${t('記録日数 '+count+'日 / '+daily.length+'日','Based on '+count+' of '+daily.length+' days')}</small></div>
+      <small>${t('記録'+count+'日<span> / '+daily.length+'日</span>',count+' day'+(count===1?'':'s')+'<span> recorded out of '+daily.length+'</span>')}</small></div>
     <div class="trend">
       <h2>${t('日別閲覧数','Daily views')}<output>${label(peakIndex)}</output></h2>
       <div class="days" role="slider" aria-label="${t('日別閲覧数','Daily views')}" tabindex="0"
@@ -115,8 +118,8 @@ function ranking(r,{longerArticles}){
       ${list.length>5?'<button class="more" aria-expanded="false">'+more+'</button>':''}</section>`
   }
   const more=t('すべて見る ＋','Show all ＋')
-  const note=s?t('PVはページの延べ閲覧回数です。1日平均は記録のある日だけで算出します。割合は記事（Review・Notes）、ツール・データ（Tools・Data & AI）それぞれの総PVに占める比率です。分野は両者の合計を基準とします。棒の長さは各欄の1位を基準にしています。',
-    'PV counts page views, including repeat views. The average covers days with data. Percentages are shares of all article views, all tool and data views, or both combined for fields. Bars are relative to the leader in each list.'):''
+  const note=s?t('PVはトップページを含む延べ閲覧回数です。訪問者数は、選択期間中に5サイトのいずれかを利用したGA4の総ユーザー数です。1日平均は記録のある日だけで算出します。割合は記事（Review・Notes）、ツール・データ（Tools・Data & AI）それぞれの総PVに占める比率です。分野は両者の合計を基準とします。棒の長さは各欄の1位を基準にしています。',
+    'PV counts page views, including repeat views and home pages. Visitors are the distinct users GA4 recorded across all five sites during the selected period. The average covers days with data. Percentages are shares of all article views, all tool and data views, or both combined for fields. Bars are relative to the leader in each list.'):''
   const rules=s?t('記事は3 PV以上、その他は10 PV以上を対象に各15件まで掲載します。日英版は合算し、急上昇は直前の同じ日数と比較します。',
     'Up to 15 entries per list, with at least 3 views for articles and 10 for other lists. Japanese and English views are combined. Trending compares the preceding period of equal length.'):
     t('日本語版と英語版を合算した順位です。閲覧数は次回の集計後に表示されます。','Rankings combine Japanese and English views. Counts will appear after the next update.')

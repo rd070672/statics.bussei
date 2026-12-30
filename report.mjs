@@ -50,7 +50,7 @@ export function summarize(catalog,raw,admin){
   const sort=(a,b)=>b.pv-a.pv||a.field.localeCompare(b.field,'ja')
   const categories=[...fields.values()].sort(sort)
   if(!admin) {
-    // Only catalog labels and aggregate page views are public.
+    // No user breakdowns: only the period-wide visitor count is public.
     const articles=pages.filter(p=>['review','notes'].includes(p.site))
     const tools=pages.filter(p=>['tools','ai'].includes(p.site))
     const sum=list=>list.reduce((total,p)=>total+p.pv,0)
@@ -58,7 +58,7 @@ export function summarize(catalog,raw,admin){
       .map(({site,path,title,field,pv})=>({site,path,title,field,pv}))
     const comparable=raw.comparable??false
     return {
-      summary:{articles:sum(articles),tools:sum(tools),comparable,
+      summary:{articles:sum(articles),tools:sum(tools),comparable,visitors:raw.visitors??null,
         daily:(raw.daily||[]).map(d=>d.missing?null:d.screenPageViews)},
       articles:ranks(articles,3),
       tools:ranks(tools,10),
@@ -122,11 +122,12 @@ export function restoreSnapshot(saved,catalog){
     const summary=ranks[n].summary
     const count=v=>Number.isSafeInteger(v)&&v>=0
     if(summary){
-      const {articles,tools,daily,comparable}=summary
+      const {articles,tools,daily,comparable,visitors=null}=summary
+      if(visitors!==null&&!count(visitors))throw Error('Invalid visitor count')
       if(!count(articles)||!count(tools)||typeof comparable!=='boolean'||
         !Array.isArray(daily)||daily.length!==n||!daily.every(v=>v===null||count(v)))
         throw Error('Invalid PV summary')
-      r.summary={articles,tools,daily,comparable}
+      r.summary={articles,tools,daily,comparable,visitors}
     }
     for(const k of ['articles','tools','rising','fields']){
       r[k]=ranks[n][k].slice(0,15).flatMap(([site,key,pv,gain])=>{

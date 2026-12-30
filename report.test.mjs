@@ -73,6 +73,15 @@ test('Offline public build restores rankings and original dates without raw GA4 
   const saved=snapshot(data)
   assert.doesNotMatch(JSON.stringify(saved),/screenPageViews|eventCount|activeUsers|query|title|private/)
   assert.deepEqual(restoreSnapshot(saved,catalog),data)
+  assert.ok(saved.ranks[30].summary.visitors>0)
+  for(const value of [-1,1.5,'12']){
+    saved.ranks[30].summary.visitors=value
+    assert.throws(()=>restoreSnapshot(saved,catalog),/Invalid visitor count/)
+  }
+  saved.ranks[30].summary.visitors=0
+  assert.equal(restoreSnapshot(saved,catalog).periods[30].summary.visitors,0)
+  delete saved.ranks[30].summary.visitors
+  assert.equal(restoreSnapshot(saved,catalog).periods[30].summary.visitors,null)
   assert.deepEqual(restoreSnapshot(saved,[]).periods[30].tools,[])
   assert.throws(()=>restoreSnapshot({...saved,endDate:'wrong'},catalog))
   saved.ranks[30].summary.daily[0]='private'
@@ -87,15 +96,18 @@ test('Public API requests never request event data or search',async()=>{
   const mock=async(url,q)=>{
     assert.ok(url.endsWith('/1234:runReport'))
     calls.push(q)
+    if(!q.dimensions.length)return {rows:[{metricValues:[{value:'37'}]}]}
     if(q.dimensions[0].name==='date')return {rows:Array.from({length:14},(_,i)=>({
       dimensionValues:[{value:String(20261218+i)}],metricValues:[{value:'50'}]
     }))}
     return {rowCount:2,rows:[{dimensionValues:[{value:row.hostName},{value:p.path}],metricValues:[{value:'7'}]}]}
   }
   const result=await readReports(ranges,false,mock,'stub')
-  assert.equal(calls.length,13)
-  assert.ok(calls.every(c=>c.metrics.length===1&&c.metrics[0].name==='screenPageViews'&&c.dimensionFilter.andGroup.expressions[0].filter.inListFilter.values.length===5))
+  assert.equal(calls.length,16)
+  assert.ok(calls.every(c=>c.metrics.length===1&&c.metrics[0].name===(c.dimensions.length?'screenPageViews':'totalUsers')&&c.dimensionFilter.andGroup.expressions[0].filter.inListFilter.values.length===5))
+  assert.deepEqual(calls.filter(c=>!c.dimensions.length).map(c=>c.dateRanges[0]),Object.values(ranges).map(w=>w.current))
   const data=assemble(catalog,ranges,result).periods
+  assert.deepEqual(Object.values(data).map(d=>d.summary.visitors),[37,37,37])
   assert.equal(data[30].articles.length,1)
   assert.equal(data[30].summary.daily[0],null)
   assert.equal(data[30].summary.daily.at(-1),50)

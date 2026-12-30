@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T21:35:28.128Z",
+  "updated": "2026-12-30T01:16:54.335Z",
   "endDate": "2026-12-29",
   "ranks": {
     "7": {
@@ -129,6 +129,7 @@
         "articles": 157,
         "tools": 192,
         "comparable": true,
+        "visitors": 197,
         "daily": [
           100,
           36,
@@ -332,6 +333,7 @@
         "articles": 243,
         "tools": 389,
         "comparable": false,
+        "visitors": 306,
         "daily": [
           null,
           null,
@@ -558,6 +560,7 @@
         "articles": 243,
         "tools": 389,
         "comparable": false,
+        "visitors": 306,
         "daily": [
           null,
           null,
