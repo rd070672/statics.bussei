@@ -1,13 +1,18 @@
 {
-  "updated": "2026-12-30T01:16:54.335Z",
-  "endDate": "2026-12-29",
+  "updated": "2026-12-30T15:02:42.376Z",
+  "endDate": "2026-12-30",
   "ranks": {
     "7": {
       "articles": [
         [
           "notes",
           "/exp/sr-xafs",
-          5
+          10
+        ],
+        [
+          "review",
+          "/topic/2604/2026-04_GeSbTe-crystallization",
+          3
         ],
         [
           "review",
@@ -15,8 +20,18 @@
           3
         ],
         [
+          "review",
+          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
+          3
+        ],
+        [
           "notes",
-          "/calc/wannier",
+          "/calc/ahe-ane-calc",
+          3
+        ],
+        [
+          "notes",
+          "/calc/feff10",
           3
         ],
         [
@@ -28,116 +43,116 @@
       "tools": [
         [
           "tools",
-          "/tools/dft",
-          27
-        ],
-        [
-          "tools",
           "/tools/md",
-          27
-        ],
-        [
-          "tools",
-          "/tools/crystal-ai",
-          17
+          20
         ],
         [
           "tools",
           "/tools/micromagnetics",
           16
+        ],
+        [
+          "tools",
+          "/tools/dft",
+          14
+        ],
+        [
+          "tools",
+          "/tools/crystal-ai",
+          13
+        ],
+        [
+          "tools",
+          "/tools/particles",
+          12
         ]
       ],
       "rising": [
         [
           "tools",
-          "/tools/dft",
-          27,
-          19
+          "/tools/micromagnetics",
+          16,
+          12
+        ],
+        [
+          "tools",
+          "/tools/particles",
+          12,
+          12
         ],
         [
           "tools",
           "/tools/crystal-ai",
-          17,
-          17
+          13,
+          8
         ],
         [
-          "tools",
-          "/tools/md",
-          27,
-          14
-        ],
-        [
-          "tools",
-          "/tools/micromagnetics",
-          16,
-          13
+          "notes",
+          "/exp/sr-xafs",
+          10,
+          6
         ]
       ],
       "fields": [
         [
           "tools",
           "材料シミュレーション",
-          119
+          101
         ],
         [
           "notes",
           "理論・計算",
-          55
-        ],
-        [
-          "notes",
-          "実験",
-          23
+          62
         ],
         [
           "notes",
           "データサイエンス",
-          20
+          29
         ],
         [
-          "tools",
-          "結晶構造・回折",
-          18
+          "notes",
+          "実験",
+          28
         ],
         [
           "ai",
           "Data & AI",
-          16
-        ],
-        [
-          "tools",
-          "構造モデリング・データ解析",
-          15
+          21
         ],
         [
           "review",
           "量子物性",
-          15
-        ],
-        [
-          "tools",
-          "磁性・電磁気",
-          14
+          20
         ],
         [
           "notes",
           "周期表",
-          11
+          17
+        ],
+        [
+          "tools",
+          "磁性・電磁気",
+          16
+        ],
+        [
+          "review",
+          "磁性",
+          10
         ]
       ],
       "summary": {
-        "articles": 157,
-        "tools": 192,
+        "articles": 203,
+        "tools": 176,
         "comparable": true,
-        "visitors": 197,
+        "visitors": 195,
         "daily": [
-          100,
           36,
           118,
           68,
           44,
           70,
-          235
+          235,
+          155
         ]
       }
     },
@@ -146,7 +161,12 @@
         [
           "notes",
           "/exp/sr-xafs",
-          9
+          14
+        ],
+        [
+          "review",
+          "/topic/2604/2026-04_GeSbTe-crystallization",
+          6
         ],
         [
           "review",
@@ -164,18 +184,23 @@
           4
         ],
         [
+          "notes",
+          "/calc/aimd-amorphous",
+          4
+        ],
+        [
           "review",
           "/topic/2604/2026-04_quasicrystal-cutproject-DFT",
           4
         ],
         [
           "review",
-          "/topic/2604/2026-04_GeSbTe-crystallization",
+          "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
           3
         ],
         [
           "review",
-          "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
+          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
           3
         ],
         [
@@ -185,7 +210,17 @@
         ],
         [
           "notes",
+          "/calc/ahe-ane-calc",
+          3
+        ],
+        [
+          "notes",
           "/calc/dft-td",
+          3
+        ],
+        [
+          "notes",
+          "/calc/feff10",
           3
         ],
         [
@@ -208,7 +243,7 @@
         [
           "tools",
           "/tools/dft",
-          35
+          37
         ],
         [
           "tools",
@@ -223,12 +258,12 @@
         [
           "tools",
           "/tools/micromagnetics",
-          19
+          20
         ],
         [
           "tools",
           "/tools/crystal-ai",
-          17
+          18
         ],
         [
           "tools",
@@ -241,6 +276,11 @@
           17
         ],
         [
+          "ai",
+          "/ml",
+          14
+        ],
+        [
           "tools",
           "/tools/trajectory",
           14
@@ -251,19 +291,24 @@
           13
         ],
         [
-          "ai",
-          "/ml",
-          13
-        ],
-        [
           "tools",
           "/tools/crystal",
           13
         ],
         [
           "tools",
+          "/tools/particles",
+          12
+        ],
+        [
+          "tools",
           "/tools/phase-field",
           11
+        ],
+        [
+          "ai",
+          "/papers",
+          10
         ]
       ],
       "rising": [],
@@ -271,22 +316,37 @@
         [
           "tools",
           "材料シミュレーション",
-          210
+          223
         ],
         [
           "ai",
           "Data & AI",
-          93
+          98
         ],
         [
           "notes",
           "理論・計算",
-          65
+          73
         ],
         [
           "review",
           "量子物性",
+          35
+        ],
+        [
+          "notes",
+          "実験",
+          32
+        ],
+        [
+          "notes",
+          "データサイエンス",
           30
+        ],
+        [
+          "review",
+          "材料科学",
+          29
         ],
         [
           "tools",
@@ -294,19 +354,9 @@
           27
         ],
         [
-          "notes",
-          "実験",
-          27
-        ],
-        [
-          "review",
-          "材料科学",
-          24
-        ],
-        [
-          "notes",
-          "データサイエンス",
-          21
+          "tools",
+          "磁性・電磁気",
+          23
         ],
         [
           "tools",
@@ -314,28 +364,37 @@
           21
         ],
         [
-          "tools",
-          "磁性・電磁気",
-          21
-        ],
-        [
           "review",
           "磁性",
-          16
+          19
         ],
         [
           "notes",
           "周期表",
+          18
+        ],
+        [
+          "review",
+          "機械学習",
           12
+        ],
+        [
+          "tools",
+          "元素・組成・熱力学",
+          12
+        ],
+        [
+          "review",
+          "熱・輸送",
+          10
         ]
       ],
       "summary": {
-        "articles": 243,
-        "tools": 389,
+        "articles": 291,
+        "tools": 426,
         "comparable": false,
-        "visitors": 306,
+        "visitors": 315,
         "daily": [
-          null,
           null,
           null,
           null,
@@ -364,7 +423,8 @@
           68,
           44,
           70,
-          235
+          235,
+          155
         ]
       }
     },
@@ -373,7 +433,12 @@
         [
           "notes",
           "/exp/sr-xafs",
-          9
+          14
+        ],
+        [
+          "review",
+          "/topic/2604/2026-04_GeSbTe-crystallization",
+          6
         ],
         [
           "review",
@@ -391,18 +456,23 @@
           4
         ],
         [
+          "notes",
+          "/calc/aimd-amorphous",
+          4
+        ],
+        [
           "review",
           "/topic/2604/2026-04_quasicrystal-cutproject-DFT",
           4
         ],
         [
           "review",
-          "/topic/2604/2026-04_GeSbTe-crystallization",
+          "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
           3
         ],
         [
           "review",
-          "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
+          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
           3
         ],
         [
@@ -412,7 +482,17 @@
         ],
         [
           "notes",
+          "/calc/ahe-ane-calc",
+          3
+        ],
+        [
+          "notes",
           "/calc/dft-td",
+          3
+        ],
+        [
+          "notes",
+          "/calc/feff10",
           3
         ],
         [
@@ -435,7 +515,7 @@
         [
           "tools",
           "/tools/dft",
-          35
+          37
         ],
         [
           "tools",
@@ -450,12 +530,12 @@
         [
           "tools",
           "/tools/micromagnetics",
-          19
+          20
         ],
         [
           "tools",
           "/tools/crystal-ai",
-          17
+          18
         ],
         [
           "tools",
@@ -468,6 +548,11 @@
           17
         ],
         [
+          "ai",
+          "/ml",
+          14
+        ],
+        [
           "tools",
           "/tools/trajectory",
           14
@@ -478,19 +563,24 @@
           13
         ],
         [
-          "ai",
-          "/ml",
-          13
-        ],
-        [
           "tools",
           "/tools/crystal",
           13
         ],
         [
           "tools",
+          "/tools/particles",
+          12
+        ],
+        [
+          "tools",
           "/tools/phase-field",
           11
+        ],
+        [
+          "ai",
+          "/papers",
+          10
         ]
       ],
       "rising": [],
@@ -498,22 +588,37 @@
         [
           "tools",
           "材料シミュレーション",
-          210
+          223
         ],
         [
           "ai",
           "Data & AI",
-          93
+          98
         ],
         [
           "notes",
           "理論・計算",
-          65
+          73
         ],
         [
           "review",
           "量子物性",
+          35
+        ],
+        [
+          "notes",
+          "実験",
+          32
+        ],
+        [
+          "notes",
+          "データサイエンス",
           30
+        ],
+        [
+          "review",
+          "材料科学",
+          29
         ],
         [
           "tools",
@@ -521,19 +626,9 @@
           27
         ],
         [
-          "notes",
-          "実験",
-          27
-        ],
-        [
-          "review",
-          "材料科学",
-          24
-        ],
-        [
-          "notes",
-          "データサイエンス",
-          21
+          "tools",
+          "磁性・電磁気",
+          23
         ],
         [
           "tools",
@@ -541,28 +636,37 @@
           21
         ],
         [
-          "tools",
-          "磁性・電磁気",
-          21
-        ],
-        [
           "review",
           "磁性",
-          16
+          19
         ],
         [
           "notes",
           "周期表",
+          18
+        ],
+        [
+          "review",
+          "機械学習",
           12
+        ],
+        [
+          "tools",
+          "元素・組成・熱力学",
+          12
+        ],
+        [
+          "review",
+          "熱・輸送",
+          10
         ]
       ],
       "summary": {
-        "articles": 243,
-        "tools": 389,
+        "articles": 291,
+        "tools": 426,
         "comparable": false,
-        "visitors": 306,
+        "visitors": 315,
         "daily": [
-          null,
           null,
           null,
           null,
@@ -651,7 +755,8 @@
           68,
           44,
           70,
-          235
+          235,
+          155
         ]
       }
     }

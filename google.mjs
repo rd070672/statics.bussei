@@ -38,7 +38,7 @@ export async function authorize(search,sheets=false) {
   if(!res.access_token) throw Error('OAuth')
   return res.access_token
 }
-export async function readReports(ranges,admin,send=post,token=null) {
+export async function readReports(ranges,admin,send=post,token=null,oauth=null) {
   const property=process.env.GA4_PROPERTY_ID
   if(!/^\d+$/.test(property)) throw Error('GA4_PROPERTY_ID')
   const search=admin && process.env.SEARCH_CONSOLE_SITE
@@ -94,7 +94,11 @@ export async function readReports(ranges,admin,send=post,token=null) {
     r.daily=await q(['date'],[...pv,'activeUsers'])
     r.hours=await q(['dayOfWeek','hour'],pv)
     r.events=await q([...path,'eventName'],['eventCount','activeUsers'],
-      {filter:{fieldName:'eventName',stringFilter:{matchType:'BEGINS_WITH',value:'bs_'}}})
+      {orGroup:{expressions:[{filter:{fieldName:'eventName',stringFilter:{matchType:'BEGINS_WITH',value:'bs_'}}},filter('eventName',['affiliate_click','paper_click'])]}})
+    for(const e of r.events){
+      if(e.eventName==='paper_click')e.eventName='bs_paper'
+      if(e.eventName==='affiliate_click')e.eventName='bs_book'
+    }
     // Collapse referrers to site labels before returning any results to the browser.
     const moves=await q(['pageReferrer','hostName','eventName'],['eventCount'],
       {andGroup:{expressions:[
@@ -122,7 +126,7 @@ export async function readReports(ranges,admin,send=post,token=null) {
     if(search) {
       try {
         const result=await send('https://www.googleapis.com/webmasters/v3/sites/'+encodeURIComponent(search)+'/searchAnalytics/query',
-          {...current,dimensions:['query'],rowLimit:250},token)
+          {...current,dimensions:['query'],rowLimit:250},oauth?.connected()?await oauth.searchToken():token)
         r.search=result.rows||[]
       } catch {warnings.add('Search Console 取得失敗。サイト名と閲覧権限を確認してください。')}
     }
