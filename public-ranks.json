@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T15:02:42.376Z",
+  "updated": "2026-12-30T21:24:35.173Z",
   "endDate": "2026-12-30",
   "ranks": {
     "7": {
@@ -11,17 +11,17 @@
         ],
         [
           "review",
+          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
+          4
+        ],
+        [
+          "review",
           "/topic/2604/2026-04_GeSbTe-crystallization",
           3
         ],
         [
           "review",
           "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
-          3
-        ],
-        [
-          "review",
-          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
           3
         ],
         [
@@ -44,7 +44,7 @@
         [
           "tools",
           "/tools/md",
-          20
+          22
         ],
         [
           "tools",
@@ -53,13 +53,13 @@
         ],
         [
           "tools",
-          "/tools/dft",
+          "/tools/crystal-ai",
           14
         ],
         [
           "tools",
-          "/tools/crystal-ai",
-          13
+          "/tools/dft",
+          14
         ],
         [
           "tools",
@@ -83,36 +83,42 @@
         [
           "tools",
           "/tools/crystal-ai",
-          13,
-          8
+          14,
+          9
         ],
         [
           "notes",
           "/exp/sr-xafs",
           10,
           6
+        ],
+        [
+          "tools",
+          "/tools/md",
+          22,
+          2
         ]
       ],
       "fields": [
         [
           "tools",
           "材料シミュレーション",
-          101
+          104
         ],
         [
           "notes",
           "理論・計算",
-          62
+          63
+        ],
+        [
+          "notes",
+          "実験",
+          30
         ],
         [
           "notes",
           "データサイエンス",
           29
-        ],
-        [
-          "notes",
-          "実験",
-          28
         ],
         [
           "ai",
@@ -125,24 +131,44 @@
           20
         ],
         [
+          "tools",
+          "磁性・電磁気",
+          19
+        ],
+        [
           "notes",
           "周期表",
           17
         ],
         [
           "tools",
-          "磁性・電磁気",
-          16
+          "マルチスケール計算",
+          15
+        ],
+        [
+          "tools",
+          "X線分光・光電子分光",
+          12
         ],
         [
           "review",
           "磁性",
+          12
+        ],
+        [
+          "tools",
+          "結晶構造・回折",
+          10
+        ],
+        [
+          "tools",
+          "元素・組成・熱力学",
           10
         ]
       ],
       "summary": {
-        "articles": 203,
-        "tools": 176,
+        "articles": 209,
+        "tools": 200,
         "comparable": true,
         "visitors": 195,
         "daily": [
@@ -152,7 +178,7 @@
           44,
           70,
           235,
-          155
+          200
         ]
       }
     },
@@ -179,6 +205,11 @@
           4
         ],
         [
+          "review",
+          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
+          4
+        ],
+        [
           "notes",
           "/sys/access-analysis",
           4
@@ -196,11 +227,6 @@
         [
           "review",
           "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
-          3
-        ],
-        [
-          "review",
-          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
           3
         ],
         [
@@ -238,7 +264,7 @@
         [
           "tools",
           "/tools/md",
-          40
+          42
         ],
         [
           "tools",
@@ -263,7 +289,7 @@
         [
           "tools",
           "/tools/crystal-ai",
-          18
+          19
         ],
         [
           "tools",
@@ -276,23 +302,23 @@
           17
         ],
         [
+          "tools",
+          "/tools/crystal",
+          15
+        ],
+        [
+          "tools",
+          "/tools/trajectory",
+          15
+        ],
+        [
           "ai",
           "/ml",
           14
         ],
         [
-          "tools",
-          "/tools/trajectory",
-          14
-        ],
-        [
           "ai",
           "/local",
-          13
-        ],
-        [
-          "tools",
-          "/tools/crystal",
           13
         ],
         [
@@ -316,7 +342,7 @@
         [
           "tools",
           "材料シミュレーション",
-          223
+          226
         ],
         [
           "ai",
@@ -326,7 +352,7 @@
         [
           "notes",
           "理論・計算",
-          73
+          74
         ],
         [
           "review",
@@ -336,11 +362,16 @@
         [
           "notes",
           "実験",
-          32
+          34
         ],
         [
           "notes",
           "データサイエンス",
+          30
+        ],
+        [
+          "tools",
+          "結晶構造・回折",
           30
         ],
         [
@@ -350,23 +381,18 @@
         ],
         [
           "tools",
-          "結晶構造・回折",
-          27
-        ],
-        [
-          "tools",
           "磁性・電磁気",
-          23
+          26
         ],
         [
           "tools",
           "構造モデリング・データ解析",
-          21
+          22
         ],
         [
           "review",
           "磁性",
-          19
+          21
         ],
         [
           "notes",
@@ -374,24 +400,24 @@
           18
         ],
         [
-          "review",
-          "機械学習",
-          12
+          "tools",
+          "元素・組成・熱力学",
+          16
         ],
         [
           "tools",
-          "元素・組成・熱力学",
-          12
+          "マルチスケール計算",
+          15
         ],
         [
-          "review",
-          "熱・輸送",
-          10
+          "tools",
+          "X線分光・光電子分光",
+          12
         ]
       ],
       "summary": {
-        "articles": 291,
-        "tools": 426,
+        "articles": 297,
+        "tools": 450,
         "comparable": false,
         "visitors": 315,
         "daily": [
@@ -424,7 +450,7 @@
           44,
           70,
           235,
-          155
+          200
         ]
       }
     },
@@ -451,6 +477,11 @@
           4
         ],
         [
+          "review",
+          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
+          4
+        ],
+        [
           "notes",
           "/sys/access-analysis",
           4
@@ -468,11 +499,6 @@
         [
           "review",
           "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
-          3
-        ],
-        [
-          "review",
-          "/topic/2612/2026-12-30_long-range-ising-spin-glass-order",
           3
         ],
         [
@@ -510,7 +536,7 @@
         [
           "tools",
           "/tools/md",
-          40
+          42
         ],
         [
           "tools",
@@ -535,7 +561,7 @@
         [
           "tools",
           "/tools/crystal-ai",
-          18
+          19
         ],
         [
           "tools",
@@ -548,23 +574,23 @@
           17
         ],
         [
+          "tools",
+          "/tools/crystal",
+          15
+        ],
+        [
+          "tools",
+          "/tools/trajectory",
+          15
+        ],
+        [
           "ai",
           "/ml",
           14
         ],
         [
-          "tools",
-          "/tools/trajectory",
-          14
-        ],
-        [
           "ai",
           "/local",
-          13
-        ],
-        [
-          "tools",
-          "/tools/crystal",
           13
         ],
         [
@@ -588,7 +614,7 @@
         [
           "tools",
           "材料シミュレーション",
-          223
+          226
         ],
         [
           "ai",
@@ -598,7 +624,7 @@
         [
           "notes",
           "理論・計算",
-          73
+          74
         ],
         [
           "review",
@@ -608,11 +634,16 @@
         [
           "notes",
           "実験",
-          32
+          34
         ],
         [
           "notes",
           "データサイエンス",
+          30
+        ],
+        [
+          "tools",
+          "結晶構造・回折",
           30
         ],
         [
@@ -622,23 +653,18 @@
         ],
         [
           "tools",
-          "結晶構造・回折",
-          27
-        ],
-        [
-          "tools",
           "磁性・電磁気",
-          23
+          26
         ],
         [
           "tools",
           "構造モデリング・データ解析",
-          21
+          22
         ],
         [
           "review",
           "磁性",
-          19
+          21
         ],
         [
           "notes",
@@ -646,24 +672,24 @@
           18
         ],
         [
-          "review",
-          "機械学習",
-          12
+          "tools",
+          "元素・組成・熱力学",
+          16
         ],
         [
           "tools",
-          "元素・組成・熱力学",
-          12
+          "マルチスケール計算",
+          15
         ],
         [
-          "review",
-          "熱・輸送",
-          10
+          "tools",
+          "X線分光・光電子分光",
+          12
         ]
       ],
       "summary": {
-        "articles": 291,
-        "tools": 426,
+        "articles": 297,
+        "tools": 450,
         "comparable": false,
         "visitors": 315,
         "daily": [
@@ -756,7 +782,7 @@
           44,
           70,
           235,
-          155
+          200
         ]
       }
     }
