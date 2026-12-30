@@ -9,7 +9,7 @@ export function configuration(){
   if(configured())return /^\d+$/.test(process.env.GA4_PROPERTY_ID)?'ready':'invalid'
   return process.env.GA4_PROPERTY_ID||process.env.GOOGLE_APPLICATION_CREDENTIALS||process.env.GOOGLE_SERVICE_ACCOUNT_JSON?'invalid':'missing'
 }
-async function post(url,body,token) {
+export async function post(url,body,token) {
   const res=await fetch(url,{
     method:'POST',signal:AbortSignal.timeout(45000),
     headers:token?{Authorization:'Bearer '+token,'Content-Type':'application/json'}:{},
@@ -26,11 +26,11 @@ async function post(url,body,token) {
   }
   return res.json()
 }
-async function authorize(search) {
+export async function authorize(search,sheets=false) {
   const key=JSON.parse(process.env.GOOGLE_SERVICE_ACCOUNT_JSON || readFileSync(process.env.GOOGLE_APPLICATION_CREDENTIALS,'utf8'))
   const encode=x=>Buffer.from(JSON.stringify(x)).toString('base64url')
   const aud='https://oauth2.googleapis.com/token'
-  const scope='https://www.googleapis.com/auth/analytics.readonly'+(search?' https://www.googleapis.com/auth/webmasters.readonly':'')
+  const scope='https://www.googleapis.com/auth/analytics.readonly'+(search?' https://www.googleapis.com/auth/webmasters.readonly':'')+(sheets?' https://www.googleapis.com/auth/spreadsheets.readonly':'')
   const iat=Math.floor(Date.now()/1000)
   const jwt=encode({alg:'RS256',typ:'JWT'})+'.'+encode({iss:key.client_email,scope,aud,iat,exp:iat+3500})
   const assertion=jwt+'.'+sign('RSA-SHA256',Buffer.from(jwt),key.private_key).toString('base64url')

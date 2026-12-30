@@ -4,7 +4,7 @@ const names={review:'Review',notes:'Notes',tools:'Tools',ai:'Data & AI',portal:'
 const tag=s=>'<span class="tag '+s+'">'+names[s]+'</span>'
 const link=p=>'<a href="https://'+p.site+'.bussei.jp'+esc(p.path)+'">'+esc(p.title)+'</a>'
 const local=location.hostname==='127.0.0.1'
-const admin=local&&location.pathname==='/admin/'
+const admin=local&&location.pathname==='/admin/details/'
 const en=document.documentElement.lang==='en'
 function setTheme(dark){
   document.documentElement.classList.toggle('dark',dark)
