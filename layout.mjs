@@ -8,7 +8,7 @@ for(const lang of ['ja','en']){
   const jobs=read('../jobs-bussei/dist/'+prefix+'index.html')
   const strip=jobs.match(/<nav class="bussei-strip".*?<\/nav>/s)[0]
     .replace(' aria-current="page"','').replace('>Statics</a>',' aria-current="page">Statics</a>')
-  if(!strip.includes('bussei.jp/'+prefix+'features/')||!strip.includes('jobs.bussei.jp'))throw Error('Refresh the Jobs header first')
+  if(!strip.includes('features.bussei.jp/'+prefix)||!strip.includes('jobs.bussei.jp'))throw Error('Refresh the Jobs header first')
   const footer=jobs.match(/<footer class="site-links".*?<\/footer>/s)[0]
     .replace(' aria-current="page"','').replace('>Statics</a>',' aria-current="page">Statics</a>')
   if(!footer.includes('statics.bussei.jp'))throw Error('Build Jobs first')
