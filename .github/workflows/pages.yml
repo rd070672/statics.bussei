@@ -21,6 +21,13 @@ jobs:
           persist-credentials: false
       - uses: actions/checkout@v4
         with:
+          repository: rd070672/bussei
+          path: bussei
+          sparse-checkout: portal/.vitepress/theme/english/catalog-titles.json
+          sparse-checkout-cone-mode: false
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
           repository: rd070672/review.bussei
           path: review-bussei
           persist-credentials: false

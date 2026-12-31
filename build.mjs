@@ -36,7 +36,8 @@ if(configured()){
       const pages=catalog.filter(p=>p.site===site)
       const fields=new Map()
       for(const p of pages)fields.set(p.field,(fields.get(p.field)||0)+1)
-      return {site,count:pages.length,fields:[...fields].sort((a,b)=>b[1]-a[1])}
+      const labels=Object.fromEntries(pages.map(p=>[p.field,p.english?.field]))
+      return {site,count:pages.length,fields:[...fields].sort((a,b)=>b[1]-a[1]).map(([field,n])=>[field,n,labels[field]])}
     })
     data={updated:new Date().toISOString(),inventory}
     console.log('GA4 未接続。公開目次の件数だけを表示します。')

@@ -5,9 +5,26 @@ import { readCatalog } from '../notes-bussei/.vitepress/theme/catalog.mjs'
 import { tools } from '../tools-bussei/.vitepress/theme/tools/menu.mjs'
 
 const pages = []
+// A translated title does not guarantee that the article itself is available in English.
+const titles = JSON.parse(readFileSync('../bussei/portal/.vitepress/theme/english/catalog-titles.json','utf8'))
+const dictionaries = {}
+for (const site of ['review','notes','tools','ai']) {
+  const dir = '../'+site+'-bussei/.vitepress/theme/english/'
+  const labels = JSON.parse(readFileSync(dir+'labels.json','utf8'))
+  const translations = (await import(dir+'translations.mjs')).default
+  const articles = (await import(dir+'articles.mjs')).default['https://'+site+'.bussei.jp']
+  dictionaries[site] = {labels:{...translations,...labels}, articles:new Set(articles)}
+}
 function add(site, path, title, field) {
   if (!title || !field || !/^\/[\w./-]+$/.test(path)) throw Error(site + path)
-  pages.push({site, path, title: title.trim(), field})
+  const {labels,articles} = dictionaries[site]
+  title = title.trim()
+  const english = {
+    title: titles[title] || labels[title] || title,
+    field: labels[field] || field,
+    available: site==='tools' || site==='ai' || articles.has(path)
+  }
+  pages.push({site,path,title,field,english})
 }
 const base = site => '../' + site + '-bussei/src/'
 for (const dir of ['topic','focus']) {

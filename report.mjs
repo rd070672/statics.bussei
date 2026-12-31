@@ -23,6 +23,11 @@ export function calendar(rows,{startDate,endDate}){
   }
   return days
 }
+function publicEntry(p,byField=false){
+  const entry=byField?{site:p.site,field:p.field}:{site:p.site,path:p.path,title:p.title,field:p.field}
+  if(p.english)entry.english=byField?{field:p.english.field}:p.english
+  return entry
+}
 export function summarize(catalog,raw,admin){
   const pages=catalog.map(p=>({...p,pv:0,old:0,users:0,seconds:0,events:{}}))
   const lookup=new Map(pages.map(p=>[key(p.site,p.path),p]))
@@ -41,7 +46,7 @@ export function summarize(catalog,raw,admin){
   const fields=new Map()
   for(const p of pages){
     const id=p.site+'/'+p.field
-    if(!fields.has(id)) fields.set(id,{site:p.site,field:p.field,count:0,pv:0,old:0})
+    if(!fields.has(id)) fields.set(id,{...publicEntry(p,true),count:0,pv:0,old:0})
     const f=fields.get(id)
     f.count++
     f.pv+=p.pv
@@ -55,7 +60,7 @@ export function summarize(catalog,raw,admin){
     const tools=pages.filter(p=>['tools','ai'].includes(p.site))
     const sum=list=>list.reduce((total,p)=>total+p.pv,0)
     const ranks=(list,min)=>list.filter(p=>p.pv>=min).sort(sort).slice(0,15)
-      .map(({site,path,title,field,pv})=>({site,path,title,field,pv}))
+      .map(p=>({...publicEntry(p),pv:p.pv}))
     const comparable=raw.comparable??false
     return {
       summary:{articles:sum(articles),tools:sum(tools),comparable,visitors:raw.visitors??null,
@@ -64,8 +69,8 @@ export function summarize(catalog,raw,admin){
       tools:ranks(tools,10),
       rising:comparable?pages.filter(p=>p.pv>=10 && p.pv>p.old)
         .sort((a,b)=>(b.pv-b.old)-(a.pv-a.old)||sort(a,b)).slice(0,15)
-        .map(({site,path,title,field,pv,old})=>({site,path,title,field,pv,gain:pv-old})):[],
-      fields:categories.filter(f=>f.pv>=10).slice(0,15).map(({site,field,pv})=>({site,field,pv}))
+        .map(p=>({...publicEntry(p),pv:p.pv,gain:p.pv-p.old})):[],
+      fields:categories.filter(f=>f.pv>=10).slice(0,15).map(p=>({...publicEntry(p,true),pv:p.pv}))
     }
   }
   const flow=new Map(), actions=new Map()
@@ -134,7 +139,7 @@ export function restoreSnapshot(saved,catalog){
         const byField=k==='fields'
         const p=catalog.find(p=>p.site===site && (byField?p.field:p.path)===key)
         if(!p)return []
-        const entry=byField?{site,field:p.field}:{site,path:p.path,title:p.title,field:p.field}
+        const entry=publicEntry(p,byField)
         if(summary){
           if(!count(pv)||pv<(k==='articles'?3:10))throw Error('Invalid ranking PV')
           entry.pv=pv

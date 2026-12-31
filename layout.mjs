@@ -24,11 +24,11 @@ for(const lang of ['ja','en']){
 <script type="module" src="/app.js"></script>
 </head>
 <body class="series-entrance">
-${strip}
-<nav class="local-nav" aria-label="${t('利用統計','Statistics')}"><div class="wrap"><a href="/${prefix}">Statics</a><a href="#content">${t('ランキング','Rankings')}</a><a href="https://bussei.jp/${prefix}contact">${t('お問い合わせ','Contact')}</a></div></nav>
+${en?strip.replaceAll('>Statics<','>Statistics<'):strip}
+<nav class="local-nav" aria-label="${t('利用統計','Statistics')}"><div class="wrap"><a href="/${prefix}">${t('Statics','Statistics')}</a><a href="#content">${t('ランキング','Rankings')}</a><a href="https://bussei.jp/${prefix}contact">${t('お問い合わせ','Contact')}</a></div></nav>
 <main class="VPHome">
 <div class="VPHero VPHomeHero">
-<div class="top wrap"><div><h1 class="heading"><span class="text">Bussei Statics</span></h1><p id="eyebrow">${t('閲覧数と人気ランキング','Page views and rankings')}</p><div id="date"></div></div>
+<div class="top wrap"><div><h1 class="heading"><span class="text">Bussei ${t('Statics','Statistics')}</span></h1><p id="eyebrow">${t('閲覧数と人気ランキング','Page views, visitors and rankings')}</p><div id="date"></div></div>
 <div id="period" class="switch">${[7,30,90].map(n=>'<button data-n="'+n+'" aria-pressed="'+(n===30)+'">'+n+t('日間',' days')+'</button>').join('')}</div></div>
 </div>
 <div class="wrap results">
@@ -37,7 +37,7 @@ ${strip}
 <div id="content"><p>${t('集計データを読み込んでいます…','Loading rankings…')}</p></div>
 <p class="source">Google Analytics 4 <span id="updated"></span></p>
 </div></main>
-${footer}
+${en?footer.replaceAll('>Statics<','>Statistics<'):footer}
 </body></html>
 `)
 }

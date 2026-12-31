@@ -11,6 +11,21 @@ const p=catalog.find(p=>p.site==='review')
 const pages=[p,{...p,path:'/empty'}, {...p,path:'/small'}]
 const row={pagePath:p.path,hostName:'review.bussei.jp',screenPageViews:7}
 const raw={pages:[row,{...row,pagePath:'/en'+p.path+'.html'},{...row,pagePath:'/small',screenPageViews:9}],previous:[row],events:[{...row,eventName:'bs_to_tools',eventCount:3,activeUsers:2}],search:[{keys:['private-query']}]}
+test('Ranking labels distinguish translated titles from English editions',()=>{
+  const english={title:'Example article',field:'Materials Science',available:false}
+  const entry={...p,english}
+  const ranked=summarize([entry],raw,false)
+  assert.deepEqual(ranked.articles[0].english,english)
+  assert.deepEqual(ranked.fields[0].english,{field:english.field})
+  const out=Object.fromEntries([7,30,90].map(n=>[n,{...raw,daily:Array(n).fill(row)}]))
+  const data=assemble([entry],ranges,{out})
+  const saved=snapshot(data)
+  assert.ok(!JSON.stringify(saved).includes(english.title))
+  const translated={...entry,english:{...english,available:true}}
+  const restored=restoreSnapshot(saved,[translated]).periods[30]
+  assert.deepEqual(restored.articles[0].english,translated.english)
+  assert.equal(restored.articles[0].pv,ranked.articles[0].pv)
+})
 test('Japan time and adjacent period boundaries',()=>{
   assert.deepEqual(ranges[7].current,{startDate:'2026-12-25',endDate:'2026-12-31'})
   assert.equal(ranges[7].previous.endDate,'2026-12-24')

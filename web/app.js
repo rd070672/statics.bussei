@@ -2,7 +2,12 @@ const $=s=>document.querySelector(s)
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const names={review:'Review',notes:'Notes',tools:'Tools',ai:'Data & AI',portal:'Portal'}
 const tag=s=>'<span class="tag '+s+'">'+names[s]+'</span>'
-const link=p=>'<a href="https://'+p.site+'.bussei.jp'+esc(p.path)+'">'+esc(p.title)+'</a>'
+function link(p){
+  const edition=en && p.english?.available
+  const title=en ? p.english?.title || p.title : p.title
+  return '<a href="https://'+p.site+'.bussei.jp'+(edition?'/en':'')+esc(p.path)+'">'+esc(title)+'</a>'+
+    (en&&!edition?' <small class="jp" title="Available only in Japanese">JP</small>':'')
+}
 const local=location.hostname==='127.0.0.1'
 const admin=local&&location.pathname==='/admin/details/'
 const en=document.documentElement.lang==='en'
@@ -37,11 +42,11 @@ function overview({summary,startDate}){
     '<i aria-hidden="true" style="--height:'+(v===null?0:100*v/(peak||1))+'%"></i>').join('')
   return `<section class="overview" aria-label="${t('閲覧状況','Traffic overview')}">
     <div class="stat"><h2>${t('総閲覧数','Page views')}</h2><b>${pv(total)}</b>
-      <small>${t('5サイトの合計','Across 5 sites')}</small></div>
+      <small>${t('全サイトの合計','All sites combined')}</small></div>
     <div class="stat visitors"><h2>${t('訪問者数','Visitors')}</h2><b>${hasVisitors?number(visitors)+t(' <span>人</span>',''):'—'}</b>
       <small>${hasVisitors?t('<span>期間内の</span>重複を除く','Unique users'):t('データなし','No data')}</small></div>
     <div class="stat"><h2>${t('1日平均','Daily average')}</h2><b>${pv(total/count)}</b>
-      <small>${t('記録'+count+'日<span> / '+daily.length+'日</span>',count+' day'+(count===1?'':'s')+'<span> recorded out of '+daily.length+'</span>')}</small></div>
+      <small>${t('記録'+count+'日<span> / '+daily.length+'日</span>',count+' of '+daily.length+' days')}</small></div>
     <div class="trend">
       <h2>${t('日別閲覧数','Daily views')}<output>${label(peakIndex)}</output></h2>
       <div class="days" role="slider" aria-label="${t('日別閲覧数','Daily views')}" tabindex="0"
@@ -77,15 +82,15 @@ function bindTrend({daily},startDate){
 function ranking(r,{longerArticles}){
   const s=r.summary
   const sections=[
-    ['articles',t('よく読まれた記事','Most read')],
-    ['tools',t('人気のツール・データ','Tools and data')],
+    ['articles',t('よく読まれた記事','Most-read articles')],
+    ['tools',t('人気のツール・データ','Popular tools and data')],
     ['fields',t('注目の分野','Popular fields')],
     ['rising',t('急上昇','Trending')]
   ]
   function section([key,title]){
     const list=r[key],rising=key==='rising'
     const total=s?.[key]??(s&&!rising?s.articles+s.tools:0)
-    const caption=rising?t('前期間からの増加数','Gain vs. previous period'):
+    const caption=rising?t('前期間からの増加数','Increase from previous period'):
       s?t('合計 ','Total ')+pv(total):t('閲覧数順','By views')
     const metric=rising?'gain':'pv'
     let rank=0
@@ -93,12 +98,15 @@ function ranking(r,{longerArticles}){
       const value=p[metric]
       if(!s||!i||value!==list[i-1][metric])rank=i+1
       const share=total?100*p.pv/total:0
+      const field=en ? p.english?.field || p.field : p.field
+      const sameLabel=en && field===names[p.site]
+      const subtitle=!p.title && sameLabel ? '' : tag(p.site)+(p.title && !sameLabel ? esc(field) : '')
       const detail=rising?t('今期 ','Now ')+number(p.pv)+' PV':
         (share<0.1?'&lt;0.1':share.toFixed(1))+'%'
       return `<li${i>=5?' hidden':''}>
         <strong>${String(rank).padStart(2,'0')}</strong>
-        <div class="item">${p.title?link(p):esc(p.field)}
-          <div class="sub">${tag(p.site)}${p.title?esc(p.field):''}</div>
+        <div class="item">${p.title?link(p):esc(field)}
+          ${subtitle?'<div class="sub">'+subtitle+'</div>':''}
         </div>
         ${s?`<div class="amount"><b>${rising?'+':''}${pv(value)}</b><small>${detail}</small></div>
           <div class="meter" aria-hidden="true"><i style="width:${100*value/list[0][metric]}%"></i></div>`:''}
@@ -118,10 +126,10 @@ function ranking(r,{longerArticles}){
       ${list.length>5?'<button class="more" aria-expanded="false">'+more+'</button>':''}</section>`
   }
   const more=t('すべて見る ＋','Show all ＋')
-  const note=s?t('PVはトップページを含む延べ閲覧回数です。訪問者数は、選択期間中に5サイトのいずれかを利用したGA4の総ユーザー数です。1日平均は記録のある日だけで算出します。割合は記事（Review・Notes）、ツール・データ（Tools・Data & AI）それぞれの総PVに占める比率です。分野は両者の合計を基準とします。棒の長さは各欄の1位を基準にしています。',
-    'PV counts page views, including repeat views and home pages. Visitors are the distinct users GA4 recorded across all five sites during the selected period. The average covers days with data. Percentages are shares of all article views, all tool and data views, or both combined for fields. Bars are relative to the leader in each list.'):''
+  const note=s?t('PVはトップページを含む延べ閲覧回数です。訪問者数は、選択期間中に集計対象のサイトを利用したGA4の総ユーザー数です。1日平均は記録のある日だけで算出します。割合は記事（Review・Notes）、ツール・データ（Tools・Data & AI）それぞれの総PVに占める比率です。分野は両者の合計を基準とします。棒の長さは各欄の1位を基準にしています。',
+    'Page views (PV) include repeat visits and views of home pages. Google Analytics 4 counts each visitor once across the sites in this report during the selected period. The daily average excludes days with no data. Each percentage shows the share of views for articles, tools and data, or both combined for fields. The longest bar marks the top entry in each list.'):''
   const rules=s?t('記事は3 PV以上、その他は10 PV以上を対象に各15件まで掲載します。日英版は合算し、急上昇は直前の同じ日数と比較します。',
-    'Up to 15 entries per list, with at least 3 views for articles and 10 for other lists. Japanese and English views are combined. Trending compares the preceding period of equal length.'):
+    'Each list shows up to 15 entries with at least 3 views for articles or 10 views for other entries. Counts include both language editions. Trending shows the increase in views over the previous period of the same length. JP indicates a page available only in Japanese.'):
     t('日本語版と英語版を合算した順位です。閲覧数は次回の集計後に表示されます。','Rankings combine Japanese and English views. Counts will appear after the next update.')
   $('#content').innerHTML=(s?overview(r):'')+'<div class="grid">'+sections.map(section).join('')+'</div><p>'+note+' '+rules+'</p>'
   if(s)bindTrend(s,r.startDate)
@@ -142,14 +150,14 @@ function inventory(data){
   $('#period').hidden=true
   $('#eyebrow').textContent=en?'Articles, tools and data':'記事・ツールの掲載状況'
   const count=data.inventory.reduce((sum,p)=>sum+p.count,0)
-  $('#date').textContent=en?count+' pages across four sites':'4サイト 合計 '+count+' 件'
+  $('#date').textContent=en?count+' pages in total':'合計 '+count+' 件'
   $('.local-nav a[href="#content"]').textContent=en?'By field':'分野別の掲載数'
-  $('#alert').textContent=en?'Popularity rankings are in preparation. Figures below are catalog counts.':'人気ランキングは集計準備中です。以下は公開目次に基づく掲載件数です。'
+  $('#alert').textContent=en?'Rankings are not yet available. The figures below show the number of pages in each category.':'人気ランキングは集計準備中です。以下は公開目次に基づく掲載件数です。'
   $('.source').innerHTML=(en?'Source · Bussei.jp catalogs':'出典　Bussei.jp 各サイトの目次')+'<span id="updated"></span>'
   const units=en?['articles','articles','tools','pages']:['記事','記事','ツール','ページ']
   $('#content').innerHTML='<div class="grid">'+data.inventory.map(({site,count,fields},i)=>
     '<section><h2><a href="https://'+site+'.bussei.jp/'+(en?'en/':'')+'">'+names[site]+' ↗</a><small>'+count+' '+units[i]+'</small></h2>'+
-    fields.map(([label,n])=>'<div class="bar"><span>'+esc(label)+'</span><div><i style="width:'+100*n/count+'%"></i></div><b>'+n+'</b></div>').join('')+'</section>'
+    fields.map(([label,n,english])=>'<div class="bar"><span>'+esc(en ? english || label : label)+'</span><div><i style="width:'+100*n/count+'%"></i></div><b>'+n+'</b></div>').join('')+'</section>'
   ).join('')+'</div>'
 }
 async function init(){
