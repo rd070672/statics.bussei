@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-31T06:41:18.816Z",
-  "endDate": "2026-12-30",
+  "updated": "2026-12-31T15:28:36.814Z",
+  "endDate": "2026-12-31",
   "ranks": {
     "7": {
       "articles": [
         [
           "notes",
           "/exp/sr-xafs",
-          10
+          11
         ],
         [
           "review",
@@ -22,6 +22,16 @@
         [
           "review",
           "/topic/2612/2026-12-27_symmetry-guided-two-dimensional-magnetic-structures",
+          3
+        ],
+        [
+          "notes",
+          "/calc/wannier",
+          3
+        ],
+        [
+          "notes",
+          "/calc/berry",
           3
         ],
         [
@@ -44,36 +54,30 @@
         [
           "tools",
           "/tools/md",
-          22
-        ],
-        [
-          "tools",
-          "/tools/micromagnetics",
-          16
-        ],
-        [
-          "tools",
-          "/tools/crystal-ai",
-          14
+          19
         ],
         [
           "tools",
           "/tools/dft",
-          14
+          15
+        ],
+        [
+          "tools",
+          "/tools/crystal-ai",
+          12
         ],
         [
           "tools",
           "/tools/particles",
           12
-        ]
-      ],
-      "rising": [
+        ],
         [
           "tools",
           "/tools/micromagnetics",
-          16,
           12
-        ],
+        ]
+      ],
+      "rising": [
         [
           "tools",
           "/tools/particles",
@@ -81,69 +85,69 @@
           12
         ],
         [
-          "tools",
-          "/tools/crystal-ai",
-          14,
-          9
-        ],
-        [
           "notes",
           "/exp/sr-xafs",
-          10,
-          6
+          11,
+          7
         ],
         [
           "tools",
-          "/tools/md",
-          22,
-          2
+          "/tools/crystal-ai",
+          12,
+          5
+        ],
+        [
+          "tools",
+          "/tools/micromagnetics",
+          12,
+          4
         ]
       ],
       "fields": [
         [
           "notes",
           "理論・計算",
-          63
+          70
         ],
         [
           "tools",
           "原子・粒子の運動",
-          47
-        ],
-        [
-          "tools",
-          "磁性・スピン",
-          35
-        ],
-        [
-          "notes",
-          "実験",
-          30
+          43
         ],
         [
           "notes",
           "データサイエンス",
-          29
+          32
+        ],
+        [
+          "tools",
+          "磁性・スピン",
+          31
+        ],
+        [
+          "notes",
+          "実験",
+          31
         ],
         [
           "tools",
           "電子状態・分光",
-          26
-        ],
-        [
-          "tools",
-          "結晶構造・回折",
-          25
+          27
         ],
         [
           "ai",
           "Data & AI",
-          21
+          23
+        ],
+        [
+          "tools",
+          "結晶構造・回折",
+          22
         ],
         [
           "review",
           "量子物性",
-          20
+          21
         ],
         [
           "notes",
@@ -153,32 +157,27 @@
         [
           "review",
           "磁性",
-          12
+          14
         ],
         [
           "tools",
           "相変態・組織形成",
           11
-        ],
-        [
-          "tools",
-          "電磁場・光学",
-          10
         ]
       ],
       "summary": {
-        "articles": 209,
-        "tools": 200,
+        "articles": 227,
+        "tools": 187,
         "comparable": true,
-        "visitors": 195,
+        "visitors": 192,
         "daily": [
-          36,
           118,
           68,
           44,
           70,
           235,
-          200
+          200,
+          82
         ]
       }
     },
@@ -187,7 +186,7 @@
         [
           "notes",
           "/exp/sr-xafs",
-          14
+          15
         ],
         [
           "review",
@@ -216,6 +215,16 @@
         ],
         [
           "notes",
+          "/calc/wannier",
+          4
+        ],
+        [
+          "notes",
+          "/calc/ahe-ane-calc",
+          4
+        ],
+        [
+          "notes",
           "/calc/aimd-amorphous",
           4
         ],
@@ -231,12 +240,7 @@
         ],
         [
           "notes",
-          "/calc/wannier",
-          3
-        ],
-        [
-          "notes",
-          "/calc/ahe-ane-calc",
+          "/calc/berry",
           3
         ],
         [
@@ -253,11 +257,6 @@
           "notes",
           "/calc/amorphous-moment",
           3
-        ],
-        [
-          "review",
-          "/topic/2612/2026-12-21_quantum-phase-space-lithography",
-          3
         ]
       ],
       "tools": [
@@ -269,7 +268,7 @@
         [
           "tools",
           "/tools/dft",
-          37
+          38
         ],
         [
           "tools",
@@ -342,7 +341,7 @@
         [
           "ai",
           "Data & AI",
-          98
+          100
         ],
         [
           "tools",
@@ -352,7 +351,7 @@
         [
           "notes",
           "理論・計算",
-          74
+          82
         ],
         [
           "tools",
@@ -362,7 +361,7 @@
         [
           "tools",
           "電子状態・分光",
-          49
+          50
         ],
         [
           "tools",
@@ -377,32 +376,32 @@
         [
           "review",
           "量子物性",
-          35
+          36
         ],
         [
           "notes",
           "実験",
-          34
+          35
         ],
         [
           "notes",
           "データサイエンス",
-          30
+          33
         ],
         [
           "review",
           "材料科学",
-          29
+          30
+        ],
+        [
+          "review",
+          "磁性",
+          23
         ],
         [
           "tools",
           "薄膜・界面・成膜",
           22
-        ],
-        [
-          "review",
-          "磁性",
-          21
         ],
         [
           "notes",
@@ -416,12 +415,11 @@
         ]
       ],
       "summary": {
-        "articles": 297,
-        "tools": 450,
+        "articles": 316,
+        "tools": 453,
         "comparable": false,
-        "visitors": 315,
+        "visitors": 318,
         "daily": [
-          null,
           null,
           null,
           null,
@@ -450,7 +448,8 @@
           44,
           70,
           235,
-          200
+          200,
+          82
         ]
       }
     },
@@ -459,7 +458,7 @@
         [
           "notes",
           "/exp/sr-xafs",
-          14
+          15
         ],
         [
           "review",
@@ -488,6 +487,16 @@
         ],
         [
           "notes",
+          "/calc/wannier",
+          4
+        ],
+        [
+          "notes",
+          "/calc/ahe-ane-calc",
+          4
+        ],
+        [
+          "notes",
           "/calc/aimd-amorphous",
           4
         ],
@@ -503,12 +512,7 @@
         ],
         [
           "notes",
-          "/calc/wannier",
-          3
-        ],
-        [
-          "notes",
-          "/calc/ahe-ane-calc",
+          "/calc/berry",
           3
         ],
         [
@@ -525,11 +529,6 @@
           "notes",
           "/calc/amorphous-moment",
           3
-        ],
-        [
-          "review",
-          "/topic/2612/2026-12-21_quantum-phase-space-lithography",
-          3
         ]
       ],
       "tools": [
@@ -541,7 +540,7 @@
         [
           "tools",
           "/tools/dft",
-          37
+          38
         ],
         [
           "tools",
@@ -614,7 +613,7 @@
         [
           "ai",
           "Data & AI",
-          98
+          100
         ],
         [
           "tools",
@@ -624,7 +623,7 @@
         [
           "notes",
           "理論・計算",
-          74
+          82
         ],
         [
           "tools",
@@ -634,7 +633,7 @@
         [
           "tools",
           "電子状態・分光",
-          49
+          50
         ],
         [
           "tools",
@@ -649,32 +648,32 @@
         [
           "review",
           "量子物性",
-          35
+          36
         ],
         [
           "notes",
           "実験",
-          34
+          35
         ],
         [
           "notes",
           "データサイエンス",
-          30
+          33
         ],
         [
           "review",
           "材料科学",
-          29
+          30
+        ],
+        [
+          "review",
+          "磁性",
+          23
         ],
         [
           "tools",
           "薄膜・界面・成膜",
           22
-        ],
-        [
-          "review",
-          "磁性",
-          21
         ],
         [
           "notes",
@@ -688,12 +687,11 @@
         ]
       ],
       "summary": {
-        "articles": 297,
-        "tools": 450,
+        "articles": 316,
+        "tools": 453,
         "comparable": false,
-        "visitors": 315,
+        "visitors": 318,
         "daily": [
-          null,
           null,
           null,
           null,
@@ -782,7 +780,8 @@
           44,
           70,
           235,
-          200
+          200,
+          82
         ]
       }
     }
