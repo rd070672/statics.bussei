@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T15:28:36.814Z",
+  "updated": "2026-12-31T21:43:21.493Z",
   "endDate": "2026-12-31",
   "ranks": {
     "7": {
@@ -7,7 +7,7 @@
         [
           "notes",
           "/exp/sr-xafs",
-          11
+          12
         ],
         [
           "review",
@@ -87,8 +87,8 @@
         [
           "notes",
           "/exp/sr-xafs",
-          11,
-          7
+          12,
+          8
         ],
         [
           "tools",
@@ -120,13 +120,13 @@
           32
         ],
         [
-          "tools",
-          "磁性・スピン",
-          31
-        ],
-        [
           "notes",
           "実験",
+          32
+        ],
+        [
+          "tools",
+          "磁性・スピン",
           31
         ],
         [
@@ -137,7 +137,7 @@
         [
           "ai",
           "Data & AI",
-          23
+          25
         ],
         [
           "tools",
@@ -166,8 +166,8 @@
         ]
       ],
       "summary": {
-        "articles": 227,
-        "tools": 187,
+        "articles": 228,
+        "tools": 189,
         "comparable": true,
         "visitors": 192,
         "daily": [
@@ -177,7 +177,7 @@
           70,
           235,
           200,
-          82
+          91
         ]
       }
     },
@@ -186,7 +186,7 @@
         [
           "notes",
           "/exp/sr-xafs",
-          15
+          16
         ],
         [
           "review",
@@ -341,7 +341,7 @@
         [
           "ai",
           "Data & AI",
-          100
+          102
         ],
         [
           "tools",
@@ -374,14 +374,14 @@
           44
         ],
         [
-          "review",
-          "量子物性",
+          "notes",
+          "実験",
           36
         ],
         [
-          "notes",
-          "実験",
-          35
+          "review",
+          "量子物性",
+          36
         ],
         [
           "notes",
@@ -415,8 +415,8 @@
         ]
       ],
       "summary": {
-        "articles": 316,
-        "tools": 453,
+        "articles": 317,
+        "tools": 455,
         "comparable": false,
         "visitors": 318,
         "daily": [
@@ -449,7 +449,7 @@
           70,
           235,
           200,
-          82
+          91
         ]
       }
     },
@@ -458,7 +458,7 @@
         [
           "notes",
           "/exp/sr-xafs",
-          15
+          16
         ],
         [
           "review",
@@ -613,7 +613,7 @@
         [
           "ai",
           "Data & AI",
-          100
+          102
         ],
         [
           "tools",
@@ -646,14 +646,14 @@
           44
         ],
         [
-          "review",
-          "量子物性",
+          "notes",
+          "実験",
           36
         ],
         [
-          "notes",
-          "実験",
-          35
+          "review",
+          "量子物性",
+          36
         ],
         [
           "notes",
@@ -687,8 +687,8 @@
         ]
       ],
       "summary": {
-        "articles": 316,
-        "tools": 453,
+        "articles": 317,
+        "tools": 455,
         "comparable": false,
         "visitors": 318,
         "daily": [
@@ -781,7 +781,7 @@
           70,
           235,
           200,
-          82
+          91
         ]
       }
     }
